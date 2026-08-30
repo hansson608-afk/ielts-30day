@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 16 · 全球化 · 文化与经济</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 16 · 全球化 · 文化与经济</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day15.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day17.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 16, "theme": "全球化", "angle": "文化与经济", "families": [{"en": "global / globalisation / globalised", "zh": "全球的 / 全球化 / 全球化的", "note": "globalisation 英式，globalization 美式。"}, {"en": "culture / cultural / multicultural", "zh": "文化 / 文化的 / 多元文化的", "note": "multicultural society 多元文化社会。"}, {"en": "economy / economic / economics", "zh": "经济 / 经济的 / 经济学", "note": "economic 指“经济的”，economical 指“节约的”。"}, {"en": "trade / trading", "zh": "贸易 / 贸易", "note": "trade 不可数或可数；international trade。"}, {"en": "integrate / integration", "zh": "融入 / 一体化", "note": "integrate into；integration 不可数。"}, {"en": "interconnect / interconnected", "zh": "相互连接 / 相互连接的", "note": "interconnected world 是常见表达。"}, {"en": "diversity / diverse", "zh": "多样性 / 多样的", "note": "diversity 不可数；diverse 是形容词。"}, {"en": "homogenise / homogenisation", "zh": "使同质化 / 同质化", "note": "cultural homogenisation 文化同质化。"}, {"en": "multinational / transnational", "zh": "跨国的 / 跨国的", "note": "multinational corporations 跨国公司。"}, {"en": "labour / labour market", "zh": "劳动力 / 劳动力市场", "note": "labour 英式，labor 美式。"}], "collocations": [{"en": "cultural globalisation", "zh": "文化全球化", "note": "不可数；globalisation 英式拼写。"}, {"en": "economic integration", "zh": "经济一体化", "note": "不可数；regional economic integration。"}, {"en": "international trade", "zh": "国际贸易", "note": "不可数；trade 不可数。"}, {"en": "multinational corporations", "zh": "跨国公司", "note": "常用复数；可缩写 MNCs。"}, {"en": "cultural diversity", "zh": "文化多样性", "note": "不可数；diversity 是名词。"}, {"en": "cultural homogenisation", "zh": "文化同质化", "note": "不可数；指文化趋同、地方特色消失。"}, {"en": "global supply chains", "zh": "全球供应链", "note": "常用复数；supply chain 是固定搭配。"}, {"en": "free trade", "zh": "自由贸易", "note": "不可数；free trade agreement。"}, {"en": "cross-border movement", "zh": "跨境流动", "note": "不可数；cross-border 是复合形容词。"}, {"en": "global village", "zh": "地球村", "note": "可数；比喻世界联系紧密。"}], "frames": [{"cn": "全球化促进了贸易、技术和思想在各国之间的流动。", "en": "Globalisation has promoted the flow of trade, technology and ideas between countries."}, {"cn": "一些人担心全球化会导致文化同质化，削弱地方特色。", "en": "Some people fear that globalisation may lead to cultural homogenisation and weaken local identity."}, {"cn": "全球化既带来机遇，也加剧了国家内部和国家之间的不平等。", "en": "Globalisation brings opportunities, but it can also widen inequality within and between countries."}], "speaking": [{"tag": "Part 1", "cn": "你觉得全球化对你日常生活有影响吗？", "en": "Definitely. Many products I use, films I watch and ideas I encounter come from other countries. It is hard to imagine daily life without these cross-border influences."}, {"tag": "Part 3", "cn": "全球化会让文化变得单一吗？", "en": "There is a risk, but it is not inevitable. While global brands spread quickly, local cultures can also gain new audiences, and people often mix global and local elements in creative ways."}, {"tag": "Part 3", "cn": "全球化对发展中国家的利大于弊吗？", "en": "It depends on how the benefits are distributed. Globalisation can create jobs and transfer technology, but if weak regulation allows exploitation, the gains may not reach ordinary workers."}], "writing": [{"label": "Topic sentence", "cn": "全球化为经济增长提供了动力，但其收益并未自动惠及所有群体。", "en": "Globalisation has driven economic growth, but its benefits have not automatically reached all groups."}, {"label": "Explanation", "cn": "因为资本和生产可以跨境流动，而许多劳动者却难以同样自由地迁移，这使谈判能力向跨国企业倾斜。", "en": "Capital and production can move across borders, while many workers cannot move as freely, which shifts bargaining power toward multinational firms."}, {"label": "Example", "cn": "例如，一些地区在融入全球供应链后获得就业机会，但本地小企业和低技能工人也可能因竞争而受损。", "en": "Some regions, for example, gain jobs by joining global supply chains, but local small businesses and low-skilled workers may also suffer from increased competition."}, {"label": "Link back", "cn": "因此，开放经济必须配套社会保障和技能培训，才能让更多人分享全球化红利。", "en": "Economic openness must therefore be accompanied by social protection and skills training so that more people can share the benefits of globalisation."}], "tasks": {"speak": "讨论一个你认为最能体现全球化的生活现象，以及它带来的积极和消极影响。", "write": "写一段 PEEL 段落，讨论政府是否应该保护本国产业免受全球竞争。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

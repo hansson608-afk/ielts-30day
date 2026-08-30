@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 17 · 文化 · 传统与身份认同</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 17 · 文化 · 传统与身份认同</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day16.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day18.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 17, "theme": "文化", "angle": "传统与身份认同", "families": [{"en": "tradition / traditional / traditionally", "zh": "传统 / 传统的 / 传统上", "note": "tradition 可数或不可数；traditional 是形容词。"}, {"en": "culture / cultural / culturally", "zh": "文化 / 文化的 / 文化上", "note": "culture 可数或不可数。"}, {"en": "custom / customary", "zh": "习俗 / 习俗的", "note": "custom 可数；customary 是形容词。"}, {"en": "heritage / inherit", "zh": "遗产 / 继承", "note": "heritage 不可数；cultural heritage。"}, {"en": "identity / identify / identification", "zh": "身份 / 认同 / 识别", "note": "cultural identity 是固定搭配。"}, {"en": "preserve / preservation", "zh": "保存 / 保存", "note": "preserve traditions 是常见搭配。"}, {"en": "value / values", "zh": "价值 / 价值观", "note": "values 复数常指价值观。"}, {"en": "ritual / rite", "zh": "仪式 / 仪式", "note": "ritual 更常用，rite 也可。"}, {"en": "generation / generational", "zh": "一代人 / 代际的", "note": "generation gap 代沟。"}, {"en": "belong / belonging", "zh": "属于 / 归属感", "note": "sense of belonging 是固定搭配。"}], "collocations": [{"en": "cultural heritage", "zh": "文化遗产", "note": "不可数；preserve cultural heritage。"}, {"en": "traditional values", "zh": "传统价值观", "note": "常用复数；values 指价值观。"}, {"en": "national identity", "zh": "民族认同", "note": "可数或不可数；sense of national identity。"}, {"en": "cultural identity", "zh": "文化身份", "note": "可数或不可数；identity 常不可数。"}, {"en": "preserve traditions", "zh": "保存传统", "note": "traditions 常用复数；preserve 是动词。"}, {"en": "generation gap", "zh": "代沟", "note": "可数；narrow the generation gap。"}, {"en": "sense of belonging", "zh": "归属感", "note": "不可数；belonging 不加复数。"}, {"en": "intangible heritage", "zh": "非物质文化遗产", "note": "不可数；intangible 强调无形。"}, {"en": "cultural practices", "zh": "文化习俗", "note": "常用复数；practices 指具体做法。"}, {"en": "local customs", "zh": "地方习俗", "note": "常用复数；customs 表示习俗，不是海关。"}], "frames": [{"cn": "传统不只是过去的遗留，它也是群体身份认同的一部分。", "en": "Tradition is not just a relic of the past; it is also part of a group's identity."}, {"cn": "年轻一代往往以不同于长辈的方式理解和传承传统。", "en": "Younger generations often understand and carry on traditions in ways that differ from their elders."}, {"cn": "保护传统文化不意味着拒绝变化，而是让传统在当代仍有生命力。", "en": "Preserving traditional culture does not mean resisting change, but keeping traditions alive in the present."}], "speaking": [{"tag": "Part 1", "cn": "你们家乡有什么传统节日？", "en": "We have several traditional festivals, usually involving family gatherings, special food and rituals that have been passed down for generations."}, {"tag": "Part 3", "cn": "传统节日在现代社会还重要吗？", "en": "Yes, I think they still matter. They give people a sense of continuity, bring families together and provide a shared rhythm to the year, even if the way people celebrate has changed."}, {"tag": "Part 3", "cn": "年轻人为什么对传统文化的兴趣下降？", "en": "Modern life is more individualised and globalised, so traditional activities may seem less relevant. But when traditions are presented in creative or digital forms, many young people do become interested again."}], "writing": [{"label": "Topic sentence", "cn": "保护传统文化对于一个社会的连续性和身份认同具有重要意义。", "en": "Preserving traditional culture is important for a society's continuity and sense of identity."}, {"label": "Explanation", "cn": "因为文化传统承载着一个群体共同的历史、价值观和记忆，使人们在快速变化的世界中仍能找到归属感。", "en": "Cultural traditions carry a group's shared history, values and memory, giving people a sense of belonging in a rapidly changing world."}, {"label": "Example", "cn": "例如，语言、节日和手工艺一旦失传，往往很难完全恢复，社会也会因此失去独特的文化资源。", "en": "Languages, festivals and crafts, for example, are difficult to recover fully once lost, and society loses unique cultural resources as a result."}, {"label": "Link back", "cn": "因此，文化保护应被视为公共责任，而不是仅仅依赖少数爱好者。", "en": "Cultural preservation should therefore be treated as a public responsibility rather than left to a small number of enthusiasts."}], "tasks": {"speak": "介绍一项你希望保留下来的地方传统，并说明它对你的意义。", "write": "写一段 PEEL 段落，讨论政府是否应该拨款支持传统艺术和节日。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

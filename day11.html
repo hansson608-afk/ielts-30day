@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11 · 犯罪 · 原因与惩罚</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 11 · 犯罪 · 原因与惩罚</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day10.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day12.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 11, "theme": "犯罪", "angle": "原因与惩罚", "families": [{"en": "crime / criminal", "zh": "犯罪 / 罪犯；犯罪的", "note": "crime 可数或不可数；criminal 可作名词或形容词。"}, {"en": "offend / offender / offence", "zh": "犯罪 / 罪犯 / 罪行", "note": "offence 英式拼写，美式 offense。"}, {"en": "punish / punishment / punitive", "zh": "惩罚 / 惩罚 / 惩罚性的", "note": "punitive measures 惩罚性措施。"}, {"en": "deter / deterrent", "zh": "威慑 / 威慑因素", "note": "deter sb from doing；deterrent effect。"}, {"en": "rehabilitate / rehabilitation", "zh": "改造 / 改造；康复", "note": "rehabilitation programme 改造计划。"}, {"en": "imprison / imprisonment", "zh": "监禁 / 监禁", "note": "imprisonment 不可数；life imprisonment。"}, {"en": "commit / committed", "zh": "犯（罪）/ 坚定的", "note": "commit a crime；committed 也可表示“投入的”。"}, {"en": "victim / victimless", "zh": "受害者 / 无受害者的", "note": "victimless crime 如吸毒。"}, {"en": "illegal / legal", "zh": "非法的 / 合法的", "note": "legal system 法律体系。"}, {"en": "justice / judicial", "zh": "司法 / 司法的", "note": "justice 不可数；judicial system 司法系统。"}], "collocations": [{"en": "commit a crime", "zh": "犯罪", "note": "固定搭配，用 commit，不用 do a crime。"}, {"en": "juvenile crime", "zh": "青少年犯罪", "note": "juvenile 是形容词或名词。"}, {"en": "crime prevention", "zh": "犯罪预防", "note": "不可数；crime prevention programmes。"}, {"en": "deterrent effect", "zh": "威慑作用", "note": "可数或不可数；have a deterrent effect on..."}, {"en": "prison sentence", "zh": "监禁刑期", "note": "可数；serve a prison sentence。"}, {"en": "rehabilitation programme", "zh": "改造计划", "note": "可数；programme 英式，program 美式。"}, {"en": "repeat offender", "zh": "惯犯", "note": "可数；repeat 作定语。"}, {"en": "law enforcement", "zh": "执法", "note": "不可数；law enforcement agencies。"}, {"en": "criminal justice system", "zh": "刑事司法体系", "note": "可数；the criminal justice system。"}, {"en": "social reintegration", "zh": "重新融入社会", "note": "不可数；reintegration 强调回归社会。"}], "frames": [{"cn": "犯罪的根源往往包括贫困、缺乏教育和机会不平等。", "en": "The root causes of crime often include poverty, a lack of education and unequal opportunities."}, {"cn": "惩罚应当既能阻止犯罪，又能帮助犯罪者重新融入社会。", "en": "Punishment should both deter crime and help offenders reintegrate into society."}, {"cn": "仅仅加重刑罚未必能降低犯罪率。", "en": "Merely increasing penalties does not necessarily reduce crime rates."}], "speaking": [{"tag": "Part 3", "cn": "为什么有些人会走上犯罪道路？", "en": "There is rarely a single cause. Poverty, family breakdown, poor education, unemployment and peer influence can all push people toward crime, especially when they see few legitimate opportunities."}, {"tag": "Part 3", "cn": "刑罚的主要目的是惩罚还是改造？", "en": "Ideally both. Society needs to show that crime has consequences, but if prisoners are simply locked away without education or support, they are likely to reoffend after release."}, {"tag": "Part 3", "cn": "青少年犯罪应该如何处理？", "en": "I think young offenders need a different approach from adults. Rehabilitation and education are usually more effective than harsh punishment, because young people are still developing and can change more easily."}], "writing": [{"label": "Topic sentence", "cn": "把重点放在预防和改造上，比单纯加重量刑更能有效减少犯罪。", "en": "Focusing on prevention and rehabilitation is more effective at reducing crime than simply increasing penalties."}, {"label": "Explanation", "cn": "因为大多数犯罪者最终会回到社会，如果服刑期间没有获得技能和心理支持，他们很可能再次犯罪。", "en": "Most offenders eventually return to society, and if they receive no skills or psychological support in prison, they are likely to reoffend."}, {"label": "Example", "cn": "例如，提供职业培训和出狱后就业支持的项目，已被证明能明显降低再犯率。", "en": "Programmes that provide vocational training and post-release employment support, for example, have been shown to reduce reoffending rates significantly."}, {"label": "Link back", "cn": "这说明刑罚体系应当兼顾惩罚、威慑与社会重新融入。", "en": "This shows that the penal system should combine punishment and deterrence with social reintegration."}], "tasks": {"speak": "讨论你认为最有效的犯罪预防措施，并说明为什么它比严刑更有效。", "write": "写一段 PEEL 段落，讨论是否应该废除死刑。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

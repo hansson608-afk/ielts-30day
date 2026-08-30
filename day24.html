@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 24 · 消费与金钱 · 储蓄与消费</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 24 · 消费与金钱 · 储蓄与消费</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day23.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day25.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 24, "theme": "消费与金钱", "angle": "储蓄与消费", "families": [{"en": "consume / consumer / consumption", "zh": "消费 / 消费者 / 消费", "note": "consumption 不可数。"}, {"en": "save / saving / savings", "zh": "储蓄 / 节省 / 存款", "note": "savings 复数常指存款。"}, {"en": "spend / spending / expenditure", "zh": "花费 / 支出 / 开支", "note": "spending 不可数；expenditure 正式。"}, {"en": "earn / earnings / income", "zh": "赚取 / 收入 / 收入", "note": "earnings 复数；income 不可数或可数。"}, {"en": "invest / investment", "zh": "投资 / 投资", "note": "invest in；investment 可数或不可数。"}, {"en": "debt / indebtedness", "zh": "债务 / 负债", "note": "debt 可数或不可数；indebtedness 不可数。"}, {"en": "budget / budgeting", "zh": "预算 / 预算编制", "note": "budget 可作名词或动词。"}, {"en": "afford / affordable", "zh": "负担得起 / 负担得起的", "note": "afford 常与 can 连用。"}, {"en": "luxury / luxurious", "zh": "奢侈品 / 奢华的", "note": "luxury 可数或不可数；luxurious 是形容词。"}, {"en": "necessity / necessities", "zh": "必需品 / 必需品", "note": "necessity 可数；basic necessities 基本必需品。"}], "collocations": [{"en": "consumer spending", "zh": "消费者支出", "note": "不可数；drive consumer spending。"}, {"en": "personal savings", "zh": "个人储蓄", "note": "常用复数；savings 指存款。"}, {"en": "household budget", "zh": "家庭预算", "note": "可数；stick to a household budget。"}, {"en": "disposable income", "zh": "可支配收入", "note": "不可数；disposable 表示税后可自由支配。"}, {"en": "impulse buying", "zh": "冲动消费", "note": "不可数；buy on impulse。"}, {"en": "financial security", "zh": "财务安全", "note": "不可数；security 不可数。"}, {"en": "living within one's means", "zh": "量入为出", "note": "固定说法；live within your means。"}, {"en": "high-interest debt", "zh": "高息债务", "note": "不可数或可数；high-interest 是复合形容词。"}, {"en": "long-term investment", "zh": "长期投资", "note": "可数或不可数。"}, {"en": "standard of living", "zh": "生活水平", "note": "可数或不可数；living standards 也可。"}], "frames": [{"cn": "量入为出是保持财务安全和避免债务的关键。", "en": "Living within one's means is key to financial security and avoiding debt."}, {"cn": "广告和社交压力常诱使人们购买并不需要的奢侈品。", "en": "Advertising and social pressure often tempt people to buy luxuries they do not need."}, {"cn": "从小培养理财能力，有助于成年后做出更明智的消费决定。", "en": "Developing financial skills from an early age helps people make wiser spending decisions as adults."}], "speaking": [{"tag": "Part 1", "cn": "你是一个节俭的人吗？", "en": "I would say I am fairly careful with money. I do not spend much on luxury goods, but I am willing to pay more for quality and experiences that truly matter to me."}, {"tag": "Part 3", "cn": "为什么年轻人容易负债？", "en": "Several factors contribute, including easy access to credit, pressure to keep up with others on social media, and a lack of financial education. Many people also face high living costs relative to their income."}, {"tag": "Part 3", "cn": "学校应该教学生理财吗？", "en": "Yes, I think basic financial literacy should be part of the curriculum. It is a practical skill that everyone needs, yet many people only learn it through expensive mistakes."}], "writing": [{"label": "Topic sentence", "cn": "把理财教育纳入学校课程，能帮助年轻人避免债务并建立长期财务安全。", "en": "Including financial education in the school curriculum can help young people avoid debt and build long-term financial security."}, {"label": "Explanation", "cn": "因为许多成年人缺少预算、储蓄和信用管理的基本知识，而这些能力最好在养成消费习惯前就建立。", "en": "Many adults lack basic knowledge of budgeting, saving and credit management, yet these skills are best established before spending habits become fixed."}, {"label": "Example", "cn": "例如，学过复利和信用卡利率的学生，通常能更谨慎地使用信贷，也更可能为紧急情况存钱。", "en": "Students who have learned about compound interest and credit card rates, for example, are more likely to use credit cautiously and to save for emergencies."}, {"label": "Link back", "cn": "这说明理财教育不仅能改善个人生活，也能降低家庭和社会的金融风险。", "en": "This shows that financial education can improve individual lives and reduce financial risk for families and society."}], "tasks": {"speak": "描述你最近一次较大的消费决定，并说明你是否后悔。", "write": "写一段 PEEL 段落，讨论消费是否能让一个人更幸福。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

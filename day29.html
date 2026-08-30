@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 29 · 体育 · 健康与社会</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 29 · 体育 · 健康与社会</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day28.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day30.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 29, "theme": "体育", "angle": "健康与社会", "families": [{"en": "sport / sporting / sportsman", "zh": "体育 / 体育的 / 运动员", "note": "sport 英式，sports 美式；sportsman 可数。"}, {"en": "compete / competition / competitive", "zh": "竞争 / 竞争 / 有竞争力的", "note": "compete in；competitive sport。"}, {"en": "train / training / trainer", "zh": "训练 / 训练 / 教练", "note": "trainer 可数，也可指运动鞋。"}, {"en": "fit / fitness", "zh": "健康的 / 健康", "note": "fitness 不可数；physical fitness。"}, {"en": "athlete / athletic", "zh": "运动员 / 运动的", "note": "athlete 可数；athletic 是形容词。"}, {"en": "team / teamwork", "zh": "团队 / 团队合作", "note": "teamwork 不可数。"}, {"en": "win / winner / victory", "zh": "赢 / 赢家 / 胜利", "note": "victory 可数或不可数。"}, {"en": "defeat / loss", "zh": "击败 / 失败", "note": "defeat 可作名词或动词；loss 可数或不可数。"}, {"en": "exercise / physical activity", "zh": "锻炼 / 身体活动", "note": "exercise 不可数或可数。"}, {"en": "discipline / self-discipline", "zh": "纪律 / 自律", "note": "self-discipline 不可数。"}], "collocations": [{"en": "physical fitness", "zh": "身体健康", "note": "不可数；fitness 不可数。"}, {"en": "competitive sport", "zh": "竞技体育", "note": "可数或不可数；competitive 是形容词。"}, {"en": "team spirit", "zh": "团队精神", "note": "不可数；spirit 不可数。"}, {"en": "regular exercise", "zh": "规律运动", "note": "不可数。"}, {"en": "professional athlete", "zh": "职业运动员", "note": "可数；athlete 可数。"}, {"en": "sporting event", "zh": "体育赛事", "note": "可数；也可说 sports event。"}, {"en": "youth sports", "zh": "青少年体育", "note": "常用复数；sports 常复数。"}, {"en": "sports facilities", "zh": "体育设施", "note": "常用复数。"}, {"en": "fair play", "zh": "公平竞赛", "note": "不可数；fair play 是固定说法。"}, {"en": "national pride", "zh": "民族自豪感", "note": "不可数；pride 不可数。"}], "frames": [{"cn": "定期运动不仅能改善体质，也能减轻压力和焦虑。", "en": "Regular exercise not only improves physical fitness, but also reduces stress and anxiety."}, {"cn": "团队运动教会人们合作、沟通和面对失败。", "en": "Team sports teach people cooperation, communication and how to deal with defeat."}, {"cn": "举办大型体育赛事可以提升国家形象，但也可能造成巨大财政负担。", "en": "Hosting major sporting events can enhance a country's image, but it may also create a heavy financial burden."}], "speaking": [{"tag": "Part 1", "cn": "你喜欢什么运动？", "en": "I enjoy sports that combine skill and strategy, although I am more of a casual participant than a serious competitor. I mostly play for fun and fitness."}, {"tag": "Part 3", "cn": "为什么体育对孩子很重要？", "en": "It keeps them healthy and teaches discipline, teamwork and resilience. It also gives them a break from academic pressure and helps them build friendships."}, {"tag": "Part 3", "cn": "职业运动员的薪水太高吗？", "en": "It can seem excessive compared with jobs like teachers or nurses. But their careers are short, the market is highly competitive and they generate enormous revenue, so high pay is partly a reflection of that demand."}], "writing": [{"label": "Topic sentence", "cn": "学校应当像重视学业一样重视体育，因为它对青少年的全面发展不可或缺。", "en": "Schools should value sport as much as academic study, because it is essential to young people's overall development."}, {"label": "Explanation", "cn": "因为体育不仅促进身体健康，还培养纪律、抗压能力和团队合作，而这些品质无法只靠课堂知识获得。", "en": "Sport not only improves physical health, but also builds discipline, resilience and teamwork, qualities that cannot be gained through classroom knowledge alone."}, {"label": "Example", "cn": "例如，参加校队的学生往往需要平衡训练和学业，从而更早学会时间管理和面对挫折。", "en": "Students in school teams, for example, must balance training and study, which helps them learn time management and how to cope with setbacks from an early age."}, {"label": "Link back", "cn": "这说明体育教育的价值远不止于运动成绩，而是完整人格养成的一部分。", "en": "This shows that the value of physical education goes far beyond sporting results and is part of forming a complete person."}], "tasks": {"speak": "介绍一项你认为最能培养品格的运动，并说明理由。", "write": "写一段 PEEL 段落，讨论政府是否应该减少对职业体育的投入，转而支持全民健身。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

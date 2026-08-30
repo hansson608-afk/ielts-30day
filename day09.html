@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9 · 工作 · 职业与技能</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 9 · 工作 · 职业与技能</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day08.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day10.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 9, "theme": "工作", "angle": "职业与技能", "families": [{"en": "employ / employment / employable / employability", "zh": "雇用 / 就业 / 可雇用的 / 就业能力", "note": "employ 动词；employment 不可数。"}, {"en": "skill / skilled / skilful", "zh": "技能 / 熟练的 / 熟练的", "note": "skilled 指经过训练，skilful 指技巧好。"}, {"en": "train / training / trainee", "zh": "培训 / 培训 / 受训者", "note": "training 不可数；trainee 可数。"}, {"en": "profession / professional", "zh": "职业 / 专业的", "note": "profession 可数；professional 可作名词或形容词。"}, {"en": "qualify / qualification", "zh": "使有资格 / 资格", "note": "qualify for；qualification 可数。"}, {"en": "compete / competition / competitive", "zh": "竞争 / 竞争 / 有竞争力的", "note": "compete with；competitive 也可形容人。"}, {"en": "adapt / adaptable / adaptability", "zh": "适应 / 适应性强的 / 适应性", "note": "adapt to；adaptability 不可数。"}, {"en": "career / vocational", "zh": "职业 / 职业的", "note": "career 可数；vocational training 是固定搭配。"}, {"en": "apprentice / apprenticeship", "zh": "学徒 / 学徒制", "note": "apprentice 可数；apprenticeship 可数或不可数。"}, {"en": "workforce", "zh": "劳动力", "note": "不可数或单数，指整体劳动力。"}], "collocations": [{"en": "vocational training", "zh": "职业培训", "note": "不可数；强调职业技能。"}, {"en": "practical skills", "zh": "实用技能", "note": "常用复数；develop practical skills。"}, {"en": "employability skills", "zh": "就业能力", "note": "常用复数；如沟通、团队合作等。"}, {"en": "hands-on experience", "zh": "实践经验", "note": "不可数；hands-on 强调实际动手。"}, {"en": "apprenticeship scheme", "zh": "学徒计划", "note": "可数；scheme 是英式常用词。"}, {"en": "transferable skills", "zh": "可迁移技能", "note": "常用复数；可跨行业使用。"}, {"en": "workforce readiness", "zh": "劳动力就绪程度", "note": "不可数；表示毕业生能否适应工作。"}, {"en": "career development", "zh": "职业发展", "note": "不可数；career development opportunities。"}, {"en": "job market", "zh": "就业市场", "note": "可数；a competitive job market。"}, {"en": "upskilling / reskilling", "zh": "技能提升 / 技能重塑", "note": "不可数；reskilling 指学习新技能转行。"}], "frames": [{"cn": "职业培训能帮助年轻人更快适应劳动力市场。", "en": "Vocational training can help young people adapt to the labour market more quickly."}, {"cn": "在技术快速变化的时代，终身学习不再是选项，而是必需。", "en": "In an era of rapid technological change, lifelong learning is no longer an option but a necessity."}, {"cn": "沟通、团队合作和解决问题的能力在任何行业都很重要。", "en": "Communication, teamwork and problem-solving are important in any industry."}], "speaking": [{"tag": "Part 1", "cn": "你未来想做什么工作？", "en": "I am still exploring my options, but I would like a career that allows me to keep learning and to use both analytical and interpersonal skills."}, {"tag": "Part 3", "cn": "职业教育比学术教育更重要吗？", "en": "Neither is inherently more important. Academic education develops broad thinking, while vocational training provides immediately useful skills, so a balance between the two is ideal."}, {"tag": "Part 3", "cn": "为什么越来越多成年人重新学习新技能？", "en": "Because jobs are changing quickly. Many adults need to reskill in order to stay employable, especially as automation affects traditional industries."}], "writing": [{"label": "Topic sentence", "cn": "把职业培训纳入学校课程，能让教育更贴近真实劳动力市场的需要。", "en": "Incorporating vocational training into the school curriculum can make education more closely aligned with the real needs of the labour market."}, {"label": "Explanation", "cn": "因为许多学生在毕业后发现，纯学术知识不足以应对雇主要求的实际技能，如项目协作、数字工具使用和问题解决。", "en": "Many students find after graduation that academic knowledge alone is not enough to meet the practical skills employers require, such as project collaboration, digital literacy and problem-solving."}, {"label": "Example", "cn": "例如，一些学校与企业合作提供学徒项目，让学生在毕业前就获得真实工作经验。", "en": "Some schools, for example, partner with companies to offer apprenticeship programmes, allowing students to gain real work experience before they graduate."}, {"label": "Link back", "cn": "这种安排既提高了学生就业能力，也帮助企业获得更成熟的年轻人才。", "en": "Such arrangements both improve students' employability and give employers access to better-prepared young talent."}], "tasks": {"speak": "如果你只能重点培养一项能力，你会选什么？为什么它对未来最重要。", "write": "写一段 PEEL 段落，讨论高中是否应该强制学生参加职业体验课程。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

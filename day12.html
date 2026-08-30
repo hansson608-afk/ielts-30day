@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12 · 社会 · 不平等与老龄化</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 12 · 社会 · 不平等与老龄化</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day11.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day13.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 12, "theme": "社会", "angle": "不平等与老龄化", "families": [{"en": "equal / equality / inequality", "zh": "平等的 / 平等 / 不平等", "note": "equality 不可数；inequality 可数或不可数。"}, {"en": "wealth / wealthy", "zh": "财富 / 富有的", "note": "wealth 不可数；wealthy 是形容词。"}, {"en": "poor / poverty", "zh": "贫穷的 / 贫困", "note": "poverty 不可数；the poor 指穷人。"}, {"en": "age / ageing / elderly", "zh": "年龄 / 老龄化 / 老年人", "note": "ageing population 是固定搭配。"}, {"en": "pension / pensioner", "zh": "养老金 / 领养老金者", "note": "pension 可数；pensioner 可数。"}, {"en": "burden / financial burden", "zh": "负担 / 经济负担", "note": "burden 可数；financial burden on..."}, {"en": "welfare / social welfare", "zh": "福利 / 社会福利", "note": "welfare 不可数；social welfare system。"}, {"en": "distribute / distribution", "zh": "分配 / 分配", "note": "distribution 不可数或可数。"}, {"en": "opportunity / opportunities", "zh": "机会 / 机会", "note": "equal opportunities 常复数。"}, {"en": "demographic / demography", "zh": "人口的 / 人口学", "note": "demographic change 人口结构变化。"}], "collocations": [{"en": "income inequality", "zh": "收入不平等", "note": "不可数；与 wealth gap 不完全一样。"}, {"en": "wealth gap", "zh": "贫富差距", "note": "可数；widen/narrow the wealth gap。"}, {"en": "social welfare", "zh": "社会福利", "note": "不可数；social welfare programmes。"}, {"en": "ageing population", "zh": "老龄化人口", "note": "可数；an ageing population。"}, {"en": "pension system", "zh": "养老金制度", "note": "可数；reform the pension system。"}, {"en": "financial burden", "zh": "经济负担", "note": "可数；place a financial burden on..."}, {"en": "demographic change", "zh": "人口结构变化", "note": "不可数；demographic 是形容词。"}, {"en": "living standards", "zh": "生活水平", "note": "常用复数；raise living standards。"}, {"en": "social safety net", "zh": "社会保障网", "note": "可数；safety net 比喻保障。"}, {"en": "intergenerational support", "zh": "代际支持", "note": "不可数；intergenerational 是形容词。"}], "frames": [{"cn": "收入不平等不仅影响个人，也会削弱社会凝聚力和经济增长。", "en": "Income inequality affects not only individuals but also weakens social cohesion and economic growth."}, {"cn": "人口老龄化正在给养老金和医疗系统带来巨大压力。", "en": "An ageing population is placing enormous pressure on pension and healthcare systems."}, {"cn": "健全的社会安全网能保护最弱势的群体免受经济冲击。", "en": "A strong social safety net can protect the most vulnerable groups from economic shocks."}], "speaking": [{"tag": "Part 3", "cn": "贫富差距为什么是个问题？", "en": "It matters because it can limit social mobility, create resentment and reduce trust in institutions. When people feel the system is unfair, social stability may also suffer."}, {"tag": "Part 3", "cn": "社会应该如何照顾老年人？", "en": "We need affordable healthcare, adequate pensions and community support. At the same time, older people should be able to remain active and contribute if they wish, rather than being seen only as a burden."}, {"tag": "Part 3", "cn": "年轻人应该承担照顾老人的责任吗？", "en": "Families still play an important role, but relying on them alone is unrealistic in modern economies. The state, employers and communities all need to share the responsibility."}], "writing": [{"label": "Topic sentence", "cn": "不断扩大的贫富差距会对整个社会造成长期伤害。", "en": "A widening wealth gap can cause long-term damage to society as a whole."}, {"label": "Explanation", "cn": "因为当财富和机会集中在少数人手中时，社会流动受阻，普通家庭更难通过努力改善生活。", "en": "When wealth and opportunity are concentrated in a few hands, social mobility is blocked and ordinary families find it harder to improve their lives through effort."}, {"label": "Example", "cn": "例如，在教育、医疗和住房越来越昂贵的城市，低收入家庭的下一代往往更难获得同等起点。", "en": "In cities where education, healthcare and housing are becoming increasingly expensive, for example, the next generation of low-income families often struggles to start from the same point."}, {"label": "Link back", "cn": "因此，缩小贫富差距不仅是公平问题，也是维持社会稳定和经济活力的必要条件。", "en": "Narrowing the wealth gap is therefore not only a matter of fairness, but also a condition for maintaining social stability and economic vitality."}], "tasks": {"speak": "讨论一个你认为最能缩小贫富差距的政策，并说明它可能遇到的阻力。", "write": "写一段 PEEL 段落，讨论是否应该向富人征收更高税以资助社会福利。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

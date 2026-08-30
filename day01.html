@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 · 教育 · 校园与校园生活</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 1 · 教育 · 校园与校园生活</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="index.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day02.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 1, "theme": "教育", "angle": "校园与校园生活", "families": [{"en": "school / schooling / scholar / scholarly", "zh": "学校 / 学校教育 / 学者 / 学术的", "note": "school 也可作动词表示“训练、教育”；scholarly 是形容词，常搭配 scholarly work。"}, {"en": "campus / on-campus / off-campus", "zh": "校园 / 校内的 / 校外的", "note": "on-campus 和 off-campus 常作形容词或副词：live on campus / live off campus。"}, {"en": "curriculum / curricular", "zh": "课程体系 / 课程的", "note": "curriculum 复数 curricula；curricular 常出现在 extracurricular（课外的）中。"}, {"en": "subject / core subject / elective", "zh": "学科 / 核心科目 / 选修课", "note": "subject 指学科；core subject 是必修核心，elective 是选修。"}, {"en": "teach / teacher / teaching / taught", "zh": "教 / 教师 / 教学 / teach 的过去式", "note": "teach sb sth：teach students English；teaching 可作不可数名词。"}, {"en": "study / student / studious", "zh": "学习 / 学生 / 好学的", "note": "study 作动词或名词；studious 形容勤奋好学。"}, {"en": "facility / facilities / well-equipped", "zh": "设施 / 设施（复数）/ 设备完善的", "note": "facilities 常用复数；well-equipped 修饰设施时表示设备齐全。"}, {"en": "extracurricular / after-school", "zh": "课外的 / 课后的", "note": "extracurricular 是正式说法；after-school 更口语，如 after-school activities。"}, {"en": "term / semester / academic year", "zh": "学期 / 学期 / 学年", "note": "term 英式常用，semester 美式常用；academic year 是学年。"}], "collocations": [{"en": "school campus", "zh": "校园；学校场地", "note": "campus 多用于大学校园；中学的校园更常说 school grounds。说“在校园里”用 on campus，不说 in the campus。"}, {"en": "compulsory education", "zh": "义务教育", "note": "compulsory 强调“法律或制度强制”；不说 forced education，forced 带有被逼迫的负面色彩。"}, {"en": "core subjects", "zh": "核心科目；必修基础科目", "note": "与 elective courses 相对。core 表示“核心、主干”；subjects 指具体学科。"}, {"en": "elective courses", "zh": "选修课", "note": "美式常用 elective；英式也可说 optional course。选修课与必修课相对。"}, {"en": "extracurricular activities", "zh": "课外活动", "note": "extracurricular 是一个词，指正式课程之外；常见搭配 take part in / join / organise extracurricular activities。"}, {"en": "well-equipped facilities", "zh": "设备完善的设施", "note": "facilities 常用复数，指建筑、设备、服务等整体条件；well-equipped 强调设备齐全。"}, {"en": "student union", "zh": "学生会；学生活动中心", "note": "可以指学生组织，也可以指学生活动的大楼。英式常指组织，美式有时指活动场所。"}, {"en": "academic year", "zh": "学年", "note": "学校教学的年度周期，不一定等于自然年 calendar year。可说 during the academic year。"}, {"en": "boarding school", "zh": "寄宿学校", "note": "学生在学校住宿。与 day school 相对。board 作动词可表示“寄宿、在校住宿”。"}, {"en": "day school", "zh": "走读学校；全日制学校", "note": "学生放学回家，不在校住宿。day 在此指“白天上学”，与 boarding 相对。"}], "frames": [{"cn": "我们学校提供很多课外活动，比如运动队、音乐社团和辩论社。", "en": "Our school offers a wide range of extracurricular activities, such as sports teams, music clubs and a debating society."}, {"cn": "我最常用的设施是图书馆，因为那里很安静，而且资料齐全。", "en": "The facility I use most often is the library, because it is quiet and has a good range of resources."}, {"cn": "我觉得必修课和选修课之间应该保持平衡。", "en": "I believe there should be a balance between compulsory subjects and elective courses."}], "speaking": [{"tag": "Part 1", "cn": "你最喜欢学校的哪个地方？", "en": "My favourite place on campus is probably the library. I like it because it is quiet, and I can concentrate much better there than in my room."}, {"tag": "Part 2", "cn": "描述一个你上过的学校。", "en": "The school I remember most clearly is my secondary school. It had a large campus with a modern science block and a well-equipped sports hall. What I valued most was the variety of extracurricular activities, especially the debating club, which helped me become more confident about speaking in public."}, {"tag": "Part 3", "cn": "学校设施对学习有多重要？", "en": "Good facilities can make a real difference. A quiet library, reliable internet and modern laboratories help students stay focused and apply what they learn, although motivated teachers are still more important than buildings."}], "writing": [{"label": "Topic sentence", "cn": "设备完善的学校能直接改善学生的学习体验和表现。", "en": "Well-equipped schools can directly improve students' learning experience and academic performance."}, {"label": "Explanation", "cn": "安静的学习空间、可靠的网络和现代实验室让学生更容易专注，并把知识用于实践。", "en": "Quiet study spaces, reliable internet access and modern laboratories make it easier for students to concentrate and to apply what they learn in practice."}, {"label": "Example", "cn": "例如，拥有设备齐全的科学实验室的学校，往往能让学生通过实验更牢固地掌握抽象概念。", "en": "Schools with fully equipped science laboratories, for example, often help students grasp abstract concepts more firmly through hands-on experiments."}, {"label": "Link back", "cn": "这说明对校园设施的投资不只是舒适问题，而是提高教育质量的重要手段。", "en": "This shows that investing in campus facilities is not simply a matter of comfort, but an important way of raising the quality of education."}], "tasks": {"speak": "用 40 秒描述你的学校，先说校园环境，再说一个常用设施，最后说明它为什么对你有帮助。", "write": "用 PEEL 结构写一段话，讨论学校是否应该把更多经费用于运动设施。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

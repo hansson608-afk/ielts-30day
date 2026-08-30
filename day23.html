@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 23 · 交通 · 公共交通与私家车</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 23 · 交通 · 公共交通与私家车</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day22.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day24.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 23, "theme": "交通", "angle": "公共交通与私家车", "families": [{"en": "transport / transportation", "zh": "交通 / 交通运输", "note": "transport 英式，transportation 美式。"}, {"en": "commute / commuter", "zh": "通勤 / 通勤者", "note": "commute 可作名词或动词。"}, {"en": "traffic / congestion", "zh": "交通 / 拥堵", "note": "traffic 不可数；congestion 不可数。"}, {"en": "vehicle / motor vehicle", "zh": "车辆 / 机动车", "note": "vehicle 可数；motor vehicle 更正式。"}, {"en": "public / public transport", "zh": "公共的 / 公共交通", "note": "public transport 不可数。"}, {"en": "pedestrian / pedestrianise", "zh": "行人 / 步行化", "note": "pedestrian 可数；pedestrianise 英式。"}, {"en": "cycle / cyclist / cycling", "zh": "骑自行车 / 骑车者 / 骑行", "note": "cycling 不可数；cycle lane。"}, {"en": "emission / zero-emission", "zh": "排放 / 零排放的", "note": "zero-emission vehicles 是固定搭配。"}, {"en": "infrastructure", "zh": "基础设施", "note": "不可数；road infrastructure。"}, {"en": "mobility", "zh": "流动性", "note": "不可数；urban mobility 城市出行。"}], "collocations": [{"en": "public transport", "zh": "公共交通", "note": "不可数；use public transport。"}, {"en": "traffic congestion", "zh": "交通拥堵", "note": "不可数；congestion 不可数。"}, {"en": "rush hour", "zh": "高峰时间", "note": "可数；during rush hour。"}, {"en": "road infrastructure", "zh": "道路基础设施", "note": "不可数；infrastructure 通常单数。"}, {"en": "private car ownership", "zh": "私家车拥有量", "note": "不可数；ownership 是名词。"}, {"en": "carbon emissions", "zh": "碳排放", "note": "常用复数；reduce carbon emissions。"}, {"en": "pedestrian zone", "zh": "步行区", "note": "可数；pedestrian 作定语。"}, {"en": "cycling lane", "zh": "自行车道", "note": "可数；也可说 bike lane。"}, {"en": "zero-emission vehicles", "zh": "零排放车辆", "note": "常用复数；zero-emission 是复合形容词。"}, {"en": "commuting time", "zh": "通勤时间", "note": "不可数；reduce commuting time。"}], "frames": [{"cn": "发展公共交通是缓解城市拥堵和空气污染的有效手段。", "en": "Developing public transport is an effective way to ease urban congestion and air pollution."}, {"cn": "许多人选择私家车，是因为公共交通不够方便或不可靠。", "en": "Many people choose private cars because public transport is inconvenient or unreliable."}, {"cn": "良好的道路和轨道网络能缩短通勤时间，提高生活质量。", "en": "A good road and rail network can reduce commuting time and improve quality of life."}], "speaking": [{"tag": "Part 1", "cn": "你平时怎么出行？", "en": "I mostly use public transport because it is cheaper and I can use the time to read or rest. I occasionally take a taxi when I am in a hurry."}, {"tag": "Part 3", "cn": "如何鼓励人们少开车？", "en": "The most effective approach is to make public transport cheap, frequent and comfortable, while also charging drivers for the congestion and pollution they cause."}, {"tag": "Part 3", "cn": "城市应该禁止私家车进入市中心吗？", "en": "Some restrictions can help, especially in dense areas. But there need to be good alternatives first, otherwise a ban may simply create inconvenience without changing behaviour."}], "writing": [{"label": "Topic sentence", "cn": "把公共交通置于私家车之上，是建设宜居城市的必要条件。", "en": "Prioritising public transport over private cars is essential for building liveable cities."}, {"label": "Explanation", "cn": "因为私家车占用大量道路和停车空间，并产生排放和噪音，而公共交通能以更低成本运送更多人。", "en": "Private cars consume large amounts of road and parking space and produce emissions and noise, whereas public transport can move far more people at lower cost."}, {"label": "Example", "cn": "例如，拥有密集地铁和公交网络的城市，通常比依赖汽车的城市拥堵更少、空气更好、居民通勤更稳定。", "en": "Cities with dense metro and bus networks, for example, usually have less congestion, cleaner air and more reliable commutes than car-dependent cities."}, {"label": "Link back", "cn": "这说明交通规划的核心不是修更多路，而是提供更好的出行选择。", "en": "This shows that the core of transport planning is not building more roads, but offering better travel choices."}], "tasks": {"speak": "描述你所在城市最拥堵的时间段，并提出一个你认为可行的改善措施。", "write": "写一段 PEEL 段落，讨论政府是否应该补贴公共交通票价。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

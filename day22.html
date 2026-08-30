@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 22 · 政府 · 税收与监管</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 22 · 政府 · 税收与监管</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day21.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day23.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 22, "theme": "政府", "angle": "税收与监管", "families": [{"en": "tax / taxation / taxpayer", "zh": "税 / 征税 / 纳税人", "note": "taxation 不可数；taxpayer 可数。"}, {"en": "regulate / regulation / regulator", "zh": "监管 / 法规 / 监管者", "note": "regulator 可数；regulation 可数或不可数。"}, {"en": "enforce / enforcement", "zh": "执行 / 执法", "note": "enforce a law；law enforcement。"}, {"en": "subsidy / subsidise", "zh": "补贴 / 补贴", "note": "subsidy 可数；subsidise 英式。"}, {"en": "incentive / disincentive", "zh": "激励 / 抑制因素", "note": "incentive 可数；disincentive 可数。"}, {"en": "comply / compliance", "zh": "遵守 / 合规", "note": "comply with；compliance 不可数。"}, {"en": "penalty / penalise", "zh": "处罚 / 处罚", "note": "penalty 可数；penalise 英式。"}, {"en": "duty / responsibility", "zh": "责任 / 责任", "note": "duty 可数或不可数。"}, {"en": "public / public interest", "zh": "公共的 / 公共利益", "note": "in the public interest 是固定说法。"}, {"en": "market / market failure", "zh": "市场 / 市场失灵", "note": "market failure 不可数或可数。"}], "collocations": [{"en": "progressive taxation", "zh": "累进税制", "note": "不可数；progressive 表示税率随收入提高。"}, {"en": "corporate tax", "zh": "公司税", "note": "不可数或可数；也可说 corporation tax。"}, {"en": "tax evasion", "zh": "逃税", "note": "不可数；与 tax avoidance（避税）不同。"}, {"en": "government regulation", "zh": "政府监管", "note": "不可数或可数；regulation 常搭配 of。"}, {"en": "market failure", "zh": "市场失灵", "note": "不可数或可数；failure 是名词。"}, {"en": "public interest", "zh": "公共利益", "note": "不可数；in the public interest。"}, {"en": "consumer protection", "zh": "消费者保护", "note": "不可数；consumer protection laws。"}, {"en": "financial incentive", "zh": "经济激励", "note": "可数；incentive to do something。"}, {"en": "compliance costs", "zh": "合规成本", "note": "常用复数；compliance 不可数。"}, {"en": "law enforcement", "zh": "执法", "note": "不可数；law enforcement agencies。"}], "frames": [{"cn": "累进税制要求高收入者承担更高比例的税负，以促进再分配。", "en": "A progressive tax system requires higher earners to pay a larger share of tax in order to promote redistribution."}, {"cn": "合理的监管能纠正市场失灵，保护消费者和公共利益。", "en": "Sensible regulation can correct market failure and protect consumers and the public interest."}, {"cn": "过度监管也可能增加企业成本，抑制创新和竞争。", "en": "Excessive regulation may also raise business costs and discourage innovation and competition."}], "speaking": [{"tag": "Part 3", "cn": "高收入者应该交更多税吗？", "en": "Generally yes, because they can afford to contribute more and have often benefited most from public infrastructure and stability. But tax rates should not be so high that they discourage work or investment."}, {"tag": "Part 3", "cn": "政府监管应该到什么程度？", "en": "It should be enough to protect health, safety and fairness without strangling business. Good regulation is clear, predictable and enforced consistently, rather than overly detailed and arbitrary."}, {"tag": "Part 3", "cn": "为什么有些人反对增税？", "en": "They may worry that higher taxes reduce incentives, harm economic growth, or that the money will be wasted. Trust in how the government spends revenue is often the real issue."}], "writing": [{"label": "Topic sentence", "cn": "税收不仅是政府的收入来源，也是调节社会公平和引导行为的重要工具。", "en": "Taxation is not only a source of government revenue, but also an important tool for promoting fairness and guiding behaviour."}, {"label": "Explanation", "cn": "因为通过对高收入、污染或有害商品征税，政府可以缩小差距，并把社会成本反映在价格中。", "en": "By taxing high incomes, pollution or harmful goods, governments can narrow inequality and reflect social costs in prices."}, {"label": "Example", "cn": "例如，对含糖饮料征税能减少消费，同时为公共健康项目筹集资金，已在一些国家取得成效。", "en": "Taxes on sugary drinks, for example, can reduce consumption while raising money for public health programmes, and have had some success in several countries."}, {"label": "Link back", "cn": "因此，税收政策的好坏不仅取决于收了多少，更取决于它是否让社会变得更公平和更可持续。", "en": "The quality of tax policy therefore depends not only on how much is collected, but on whether it makes society fairer and more sustainable."}], "tasks": {"speak": "讨论你认为最应该提高或降低的一项税，并说明理由。", "write": "写一段 PEEL 段落，讨论是否应该对高收入者征收更高的税。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

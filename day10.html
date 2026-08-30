@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10 · 工作 · 工作生活平衡与自动化</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 10 · 工作 · 工作生活平衡与自动化</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day09.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day11.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 10, "theme": "工作", "angle": "工作生活平衡与自动化", "families": [{"en": "balance / balanced / work-life balance", "zh": "平衡 / 平衡的 / 工作生活平衡", "note": "balance 可作名词或动词；work-life balance 不可数。"}, {"en": "flexible / flexibility", "zh": "灵活的 / 灵活性", "note": "flexible working 是固定搭配。"}, {"en": "remote / remotely", "zh": "远程的 / 远程地", "note": "remote work；work remotely。"}, {"en": "commute / commuter", "zh": "通勤 / 通勤者", "note": "commute 可作名词或动词；commuter 可数。"}, {"en": "productivity / productive", "zh": "生产力 / 高效的", "note": "productivity 不可数；productive 是形容词。"}, {"en": "automate / automation", "zh": "使自动化 / 自动化", "note": "automation 不可数。"}, {"en": "routine / repetitive", "zh": "常规的 / 重复的", "note": "repetitive tasks 是常见搭配。"}, {"en": "leisure / recreation", "zh": "休闲 / 娱乐", "note": "两者常可互换，recreation 稍正式。"}, {"en": "burnout", "zh": "职业倦怠", "note": "不可数；mental burnout 强调心理层面。"}, {"en": "job satisfaction", "zh": "工作满意度", "note": "不可数；high job satisfaction。"}], "collocations": [{"en": "work-life balance", "zh": "工作与生活平衡", "note": "不可数；achieve a work-life balance。"}, {"en": "flexible working", "zh": "弹性工作", "note": "不可数；flexible working hours。"}, {"en": "remote work", "zh": "远程工作", "note": "不可数；do remote work。"}, {"en": "job satisfaction", "zh": "工作满意度", "note": "不可数；increase job satisfaction。"}, {"en": "long working hours", "zh": "长时间工作", "note": "常用复数；work long hours。"}, {"en": "mental burnout", "zh": "心理倦怠", "note": "不可数；与 physical exhaustion 区分。"}, {"en": "repetitive tasks", "zh": "重复性任务", "note": "常用复数；automate repetitive tasks。"}, {"en": "automation of routine work", "zh": "常规工作自动化", "note": "不可数；routine work 不可数。"}, {"en": "employee well-being", "zh": "员工福祉", "note": "不可数；employee well-being programmes。"}, {"en": "productivity gains", "zh": "生产力提升", "note": "常用复数；gains 指收益或增长。"}], "frames": [{"cn": "灵活的工作安排能改善员工的工作生活平衡和留任率。", "en": "Flexible working arrangements can improve employees' work-life balance and retention."}, {"cn": "自动化可以接管重复性任务，让员工专注于更有创造性的工作。", "en": "Automation can take over repetitive tasks, allowing employees to focus on more creative work."}, {"cn": "如果工作时间过长，即使高薪也未必能带来满足感。", "en": "If working hours are too long, even a high salary may not bring job satisfaction."}], "speaking": [{"tag": "Part 1", "cn": "你理想的工作环境是什么样的？", "en": "I would prefer a place that offers some flexibility and encourages collaboration, rather than one where people are expected to sit at a desk for fixed hours without any autonomy."}, {"tag": "Part 3", "cn": "远程办公会让工作生活平衡变好吗？", "en": "It can, because it saves commuting time and gives people more control over their schedule. But it can also blur the boundary between work and home, so it depends on whether employers respect personal time."}, {"tag": "Part 3", "cn": "自动化会造成大规模失业吗？", "en": "Some jobs will disappear, but new roles are also likely to emerge. The key is whether workers have access to retraining so that they can move into the jobs of the future."}], "writing": [{"label": "Topic sentence", "cn": "虽然自动化可能减少部分岗位，但它最终会提高效率并催生新的就业形式。", "en": "Although automation may reduce some jobs, it will ultimately improve efficiency and create new forms of employment."}, {"label": "Explanation", "cn": "因为技术淘汰的多是重复性任务，却会增加对设计、维护、数据分析和人际服务等能力的需求。", "en": "Technology mostly eliminates repetitive tasks, but it increases demand for abilities such as design, maintenance, data analysis and personal service."}, {"label": "Example", "cn": "例如，自动柜员机出现后，银行柜员数量并未消失，部分员工转向客户咨询和风险管理等更复杂的工作。", "en": "After the introduction of automated teller machines, for example, bank tellers did not disappear entirely; some workers moved into more complex roles such as customer advice and risk management."}, {"label": "Link back", "cn": "因此，与其害怕自动化，政策更应关注如何帮助劳动者完成技能转型。", "en": "Rather than fearing automation, policy should therefore focus on helping workers make the transition to new skills."}], "tasks": {"speak": "讨论你更愿意选择高薪但高强度的工作，还是收入一般但更自由的工作。", "write": "写一段 PEEL 段落，讨论政府是否应该立法限制每周最长工作时间。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

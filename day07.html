@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7 · 健康 · 生活方式与医疗</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 7 · 健康 · 生活方式与医疗</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day06.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day08.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 7, "theme": "健康", "angle": "生活方式与医疗", "families": [{"en": "health / healthy / healthily", "zh": "健康 / 健康的 / 健康地", "note": "health 不可数；healthy 是形容词。"}, {"en": "illness / disease", "zh": "疾病 / 疾病", "note": "illness 更强调生病状态，disease 更具体。"}, {"en": "prevent / prevention / preventive", "zh": "预防 / 预防 / 预防性的", "note": "prevent sb from doing；preventive care。"}, {"en": "treat / treatment", "zh": "治疗 / 治疗", "note": "treat 动词；treatment 可数或不可数。"}, {"en": "diagnose / diagnosis", "zh": "诊断 / 诊断", "note": "diagnose 动词；diagnosis 名词，复数 diagnoses。"}, {"en": "lifestyle / sedentary lifestyle", "zh": "生活方式 / 久坐不动的生活方式", "note": "sedentary 强调坐得多、动得少。"}, {"en": "nutrition / nutritious", "zh": "营养 / 有营养的", "note": "nutrition 不可数；nutritious food。"}, {"en": "exercise / physical activity", "zh": "锻炼 / 身体活动", "note": "exercise 不可数或可数；physical activity 不可数。"}, {"en": "obesity / obese", "zh": "肥胖 / 肥胖的", "note": "obesity 不可数；obese 是形容词。"}, {"en": "healthcare / health system", "zh": "医疗保健 / 医疗体系", "note": "healthcare 不可数；health system 可数。"}], "collocations": [{"en": "sedentary lifestyle", "zh": "久坐不动的生活方式", "note": "可数；lead a sedentary lifestyle。"}, {"en": "balanced diet", "zh": "均衡饮食", "note": "可数或不可数；a balanced diet 常见。"}, {"en": "regular exercise", "zh": "规律运动", "note": "不可数；take regular exercise。"}, {"en": "preventive care", "zh": "预防性医疗", "note": "不可数；强调早发现、早预防。"}, {"en": "healthcare system", "zh": "医疗体系", "note": "可数；public healthcare system。"}, {"en": "chronic disease", "zh": "慢性病", "note": "可数；chronic 强调长期。"}, {"en": "life expectancy", "zh": "预期寿命", "note": "不可数；increase life expectancy。"}, {"en": "public health", "zh": "公共卫生", "note": "不可数；public health policy。"}, {"en": "mental well-being", "zh": "心理健康", "note": "不可数；well-being 表示整体幸福状态。"}, {"en": "medical treatment", "zh": "医疗治疗", "note": "不可数或可数；receive medical treatment。"}], "frames": [{"cn": "久坐不动的生活方式会增加患慢性病的风险。", "en": "A sedentary lifestyle increases the risk of developing chronic diseases."}, {"cn": "预防往往比治疗更便宜，也更有效。", "en": "Prevention is often cheaper and more effective than treatment."}, {"cn": "良好的公共卫生体系应当让每个人都能获得基本医疗服务。", "en": "A good public health system should give everyone access to basic medical care."}], "speaking": [{"tag": "Part 1", "cn": "你平时怎么保持健康？", "en": "I try to stay active and avoid sitting for too long. I also try to eat a balanced diet, although I am not always as disciplined as I would like."}, {"tag": "Part 3", "cn": "为什么现在很多人有健康问题？", "en": "One major reason is that modern life encourages inactivity and convenience food. Long working hours, screen time and stress also make it harder for people to maintain healthy habits."}, {"tag": "Part 3", "cn": "政府应该为不健康的生活方式负责吗？", "en": "Individuals are responsible for their choices, but governments also have a role in shaping the environment. When unhealthy food is cheap and heavily advertised, personal responsibility alone is not enough."}], "writing": [{"label": "Topic sentence", "cn": "预防性医疗应当成为公共健康政策的优先方向。", "en": "Preventive care should be a priority in public health policy."}, {"label": "Explanation", "cn": "因为许多慢性病一旦形成，就需要长期且昂贵的治疗，而早期干预可以显著降低发病率和医疗支出。", "en": "Many chronic diseases, once they develop, require long-term and expensive treatment, whereas early intervention can significantly reduce both incidence and medical costs."}, {"label": "Example", "cn": "例如，针对吸烟、肥胖和缺乏运动的公共教育项目，在许多国家有效降低了相关疾病的发生率。", "en": "Public education programmes targeting smoking, obesity and physical inactivity, for example, have helped reduce the incidence of related diseases in many countries."}, {"label": "Link back", "cn": "因此，把资源投向预防，比单纯扩建医院更能从根源上改善国民健康。", "en": "Investing in prevention is therefore more effective at improving a nation's health at its source than simply expanding hospitals."}], "tasks": {"speak": "介绍一个你认为最值得推广的健康习惯，并说明它为什么难坚持。", "write": "写一段 PEEL 段落，讨论政府是否应该对高糖食品征税。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

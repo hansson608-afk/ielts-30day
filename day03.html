@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 · 科技 · 人工智能与日常生活</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 3 · 科技 · 人工智能与日常生活</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day02.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day04.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 3, "theme": "科技", "angle": "人工智能与日常生活", "families": [{"en": "technology / technological / tech", "zh": "技术 / 技术的 / 科技", "note": "tech 是口语缩写，作名词或定语。"}, {"en": "digital / digitally / digitalise", "zh": "数字的 / 数字地 / 使数字化", "note": "digital 与 analogue 相对。"}, {"en": "artificial intelligence / AI", "zh": "人工智能", "note": "AI 是缩写，作不可数名词或定语。"}, {"en": "algorithm / algorithmic", "zh": "算法 / 算法的", "note": "algorithm 是可数名词，algorithmic 是形容词。"}, {"en": "automate / automation / automated", "zh": "使自动化 / 自动化 / 自动化的", "note": "automate 是动词；automation 不可数。"}, {"en": "interact / interactive / interaction", "zh": "互动 / 互动的 / 互动", "note": "interact with 是固定搭配。"}, {"en": "efficient / efficiency", "zh": "高效的 / 效率", "note": "efficient 形容人或系统，efficiency 不可数。"}, {"en": "convenient / convenience", "zh": "方便的 / 便利", "note": "convenient 主语通常是事物，不说 I am convenient。"}, {"en": "data / database", "zh": "数据 / 数据库", "note": "data 常作不可数，也可作复数。"}, {"en": "privacy / private", "zh": "隐私 / 私人的", "note": "privacy 不可数；private 是形容词。"}], "collocations": [{"en": "artificial intelligence", "zh": "人工智能", "note": "可缩写 AI，学术写作第一次出现可写全称。"}, {"en": "machine learning", "zh": "机器学习", "note": "AI 的一个分支，不可数。"}, {"en": "automated decision-making", "zh": "自动化决策", "note": "常讨论算法做决定、人工监督。"}, {"en": "digital convenience", "zh": "数字便利", "note": "不可数，指科技带来的便利。"}, {"en": "personal data", "zh": "个人数据", "note": "data 常作不可数；protect personal data。"}, {"en": "privacy concerns", "zh": "隐私担忧", "note": "常用复数；raise privacy concerns。"}, {"en": "technological advancement", "zh": "技术进步", "note": "advancement 不可数，正式表达。"}, {"en": "human oversight", "zh": "人工监督", "note": "oversight 此处是“监督”，不是“疏忽”。"}, {"en": "smart device", "zh": "智能设备", "note": "可数；smart 表示联网、智能。"}, {"en": "user experience", "zh": "用户体验", "note": "常缩写 UX，不可数或可数。"}], "frames": [{"cn": "人工智能正在改变我们工作、学习和获取信息的方式。", "en": "Artificial intelligence is changing the way we work, learn and access information."}, {"cn": "自动化能提高效率，但也可能让一些传统岗位消失。", "en": "Automation can improve efficiency, but it may also make some traditional jobs disappear."}, {"cn": "收集个人数据时，隐私保护必须被放在首位。", "en": "When personal data is collected, privacy protection must be given top priority."}], "speaking": [{"tag": "Part 1", "cn": "你经常使用科技产品吗？", "en": "Yes, almost every day. I use my phone for messaging, navigation and study apps, and I find it hard to imagine managing my daily routine without them."}, {"tag": "Part 3", "cn": "AI 会取代人类工作吗？", "en": "It will replace some routine tasks, but it is more likely to change jobs than to eliminate them entirely. People will still be needed for judgement, creativity and tasks that require empathy."}, {"tag": "Part 3", "cn": "科技让人与人之间的关系变远了吗？", "en": "In some ways it can, especially when people spend more time on screens than on face-to-face conversation. But it can also keep people connected across long distances, so the effect depends on how it is used."}], "writing": [{"label": "Topic sentence", "cn": "人工智能带来巨大便利的同时，也引发了关于隐私和就业的严重担忧。", "en": "While artificial intelligence brings enormous convenience, it also raises serious concerns about privacy and employment."}, {"label": "Explanation", "cn": "因为智能系统依赖大量个人数据运行，而自动化又可能减少对重复性人力的需求。", "en": "This is because intelligent systems rely on vast amounts of personal data, while automation may reduce the need for repetitive human labour."}, {"label": "Example", "cn": "例如，推荐算法会根据用户的浏览记录推送内容，但许多人并不清楚这些数据如何被使用。", "en": "Recommendation algorithms, for example, suggest content based on users' browsing history, yet many people do not fully understand how this data is used."}, {"label": "Link back", "cn": "因此，技术发展必须配以更透明的规则和更完善的再培训体系。", "en": "Technological progress must therefore be accompanied by clearer regulation and better retraining programmes."}], "tasks": {"speak": "讨论你生活中最离不开的一项科技，它带来的最大好处和最大风险分别是什么。", "write": "写一段 PEEL 段落，讨论政府是否应该更严格地监管人工智能。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

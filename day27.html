@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 27 · 旅游 · 旅行与文化影响</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 27 · 旅游 · 旅行与文化影响</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day26.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day28.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 27, "theme": "旅游", "angle": "旅行与文化影响", "families": [{"en": "travel / traveller", "zh": "旅行 / 旅行者", "note": "travel 不可数或可数；traveller 英式，traveler 美式。"}, {"en": "tour / tourism / tourist", "zh": "旅游 / 旅游业 / 游客", "note": "tourism 不可数。"}, {"en": "destination / destination", "zh": "目的地 / 目的地", "note": "可数；tourist destination。"}, {"en": "culture / cultural / cross-cultural", "zh": "文化 / 文化的 / 跨文化的", "note": "cross-cultural 是复合形容词。"}, {"en": "local / local community", "zh": "当地的 / 当地社区", "note": "local 可作形容词或名词。"}, {"en": "heritage / heritage site", "zh": "遗产 / 遗产地", "note": "heritage site 可数。"}, {"en": "commercial / commercialise", "zh": "商业的 / 商业化", "note": "commercialise 英式。"}, {"en": "authentic / authenticity", "zh": "真实的 / 真实性", "note": "authentic experience 是常见搭配。"}, {"en": "impact / environmental impact", "zh": "影响 / 环境影响", "note": "impact 可数或不可数。"}, {"en": "hospitality", "zh": "款待；酒店餐饮业", "note": "不可数；hospitality industry。"}], "collocations": [{"en": "mass tourism", "zh": "大众旅游", "note": "不可数；常带负面含义。"}, {"en": "cultural exchange", "zh": "文化交流", "note": "可数或不可数；exchange 是名词。"}, {"en": "local economy", "zh": "地方经济", "note": "可数；boost the local economy。"}, {"en": "heritage sites", "zh": "遗产地", "note": "常用复数；site 可数。"}, {"en": "authentic experience", "zh": "真实体验", "note": "可数；authentic 是形容词。"}, {"en": "tourist destination", "zh": "旅游目的地", "note": "可数。"}, {"en": "environmental impact", "zh": "环境影响", "note": "可数或不可数；impact on..."}, {"en": "over-tourism", "zh": "过度旅游", "note": "不可数；overtourism 也可。"}, {"en": "local community", "zh": "当地社区", "note": "可数。"}, {"en": "cross-cultural understanding", "zh": "跨文化理解", "note": "不可数；understanding 是名词。"}], "frames": [{"cn": "旅游业能为当地创造收入和就业，但也会带来拥挤和环境压力。", "en": "Tourism can create income and jobs for local communities, but it can also bring crowding and environmental pressure."}, {"cn": "与当地人的真实接触，比走马观花更能促进跨文化理解。", "en": "Genuine contact with local people promotes cross-cultural understanding better than simply visiting sights."}, {"cn": "过度旅游会破坏历史遗址，并让本地居民不堪重负。", "en": "Over-tourism can damage heritage sites and overwhelm local residents."}], "speaking": [{"tag": "Part 1", "cn": "你喜欢旅游吗？", "en": "Yes, I enjoy travelling because it gives me a chance to see different ways of life and try new food. I especially like places where I can learn something about the local culture."}, {"tag": "Part 3", "cn": "旅游业对当地社区有什么影响？", "en": "It can create jobs and fund cultural preservation, but it can also drive up prices, overcrowd public spaces and turn local traditions into performances for tourists."}, {"tag": "Part 3", "cn": "如何让旅游更可持续？", "en": "Travellers can visit in off-peak seasons, support local businesses and respect local customs. Governments also need to limit visitor numbers in fragile areas."}], "writing": [{"label": "Topic sentence", "cn": "大众旅游虽然带来经济收益，但若不加以管理，会侵蚀旅游地真正吸引人的文化与生态。", "en": "Although mass tourism brings economic benefits, if left unmanaged it can erode the very culture and ecology that make a destination attractive."}, {"label": "Explanation", "cn": "因为过量的游客会超出当地基础设施和自然环境的承载能力，并把真实生活变成商品化表演。", "en": "Excessive numbers of visitors can exceed the carrying capacity of local infrastructure and natural environments, and turn authentic life into a commercialised performance."}, {"label": "Example", "cn": "例如，一些历史古城因游客过多而面临建筑损坏、物价飞涨和本地居民外迁。", "en": "Some historic cities, for example, face building damage, soaring prices and the displacement of local residents because of excessive visitor numbers."}, {"label": "Link back", "cn": "因此，旅游政策应从单纯追求人数，转向保护体验质量和地方利益。", "en": "Tourism policy should therefore shift from simply pursuing visitor numbers to protecting the quality of experience and local interests."}], "tasks": {"speak": "介绍一个你印象深刻的地方，它如何改变了你对另一种文化的看法。", "write": "写一段 PEEL 段落，讨论政府是否应该限制热门景点的游客数量。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

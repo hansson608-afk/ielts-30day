@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 21 · 政府 · 公共支出与优先事项</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 21 · 政府 · 公共支出与优先事项</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day20.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day22.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 21, "theme": "政府", "angle": "公共支出与优先事项", "families": [{"en": "govern / government / governance", "zh": "治理 / 政府 / 治理", "note": "governance 不可数，强调治理方式。"}, {"en": "budget / budgetary", "zh": "预算 / 预算的", "note": "budget 可数；budgetary 是形容词。"}, {"en": "invest / investment", "zh": "投资 / 投资", "note": "invest in；investment 可数或不可数。"}, {"en": "fund / funding / underfunded", "zh": "资助 / 资金 / 资金不足的", "note": "funding 不可数；underfunded 是形容词。"}, {"en": "priority / prioritise", "zh": "优先事项 / 优先考虑", "note": "give priority to；prioritise 英式。"}, {"en": "public / publicly funded", "zh": "公共的 / 公共资助的", "note": "publicly funded 是复合形容词。"}, {"en": "welfare / social welfare", "zh": "福利 / 社会福利", "note": "welfare 不可数。"}, {"en": "tax / taxpayer", "zh": "税 / 纳税人", "note": "tax 可数或不可数；taxpayer 可数。"}, {"en": "allocate / allocation", "zh": "分配 / 分配", "note": "allocate resources；allocation 可数或不可数。"}, {"en": "accountable / accountability", "zh": "负有责任的 / 问责", "note": "be accountable to；accountability 不可数。"}], "collocations": [{"en": "public spending", "zh": "公共支出", "note": "不可数；increase public spending。"}, {"en": "government funding", "zh": "政府资助", "note": "不可数；rely on government funding。"}, {"en": "budget allocation", "zh": "预算分配", "note": "可数或不可数；allocate the budget。"}, {"en": "public services", "zh": "公共服务", "note": "常用复数；fund public services。"}, {"en": "social welfare", "zh": "社会福利", "note": "不可数；social welfare system。"}, {"en": "taxpayer money", "zh": "纳税人的钱", "note": "不可数；taxpayer 作定语。"}, {"en": "long-term investment", "zh": "长期投资", "note": "可数或不可数；long-term 是复合形容词。"}, {"en": "policy priority", "zh": "政策优先事项", "note": "可数；make something a policy priority。"}, {"en": "underfunded sector", "zh": "资金不足的领域", "note": "可数；underfunded 是形容词。"}, {"en": "accountability", "zh": "问责", "note": "不可数；ensure accountability。"}], "frames": [{"cn": "政府需要在教育、医疗、国防和基础设施之间做出艰难的预算取舍。", "en": "Governments have to make difficult budget choices between education, healthcare, defence and infrastructure."}, {"cn": "长期投资教育和技术，比短期消费性支出更能促进发展。", "en": "Long-term investment in education and technology promotes development more effectively than short-term consumption spending."}, {"cn": "公共资金的使用必须透明，并接受纳税人监督。", "en": "The use of public money must be transparent and subject to taxpayer scrutiny."}], "speaking": [{"tag": "Part 3", "cn": "政府应该把更多钱花在哪里？", "en": "I would prioritise education and healthcare, because they affect both individual well-being and long-term economic productivity. They are often a better investment than short-term prestige projects."}, {"tag": "Part 3", "cn": "公共服务应该免费吗？", "en": "Basic services such as primary education and emergency healthcare should be widely accessible, but fully free services can be expensive and wasteful. A fair system may require some contribution according to ability to pay."}, {"tag": "Part 3", "cn": "公民如何让政府对自己的支出负责？", "en": "Through elections, independent auditing, a free press and public participation. Transparency is essential, otherwise money can easily be misused."}], "writing": [{"label": "Topic sentence", "cn": "政府预算应当优先投向能产生长期社会回报的领域。", "en": "Government budgets should prioritise areas that produce long-term social returns."}, {"label": "Explanation", "cn": "因为教育、公共卫生和基础设施不仅能满足当前需求，还能提高未来的生产力、创新能力和抗风险能力。", "en": "Education, public health and infrastructure not only meet current needs, but also raise future productivity, innovation and resilience."}, {"label": "Example", "cn": "例如，对基础教育的投资虽然短期内看不到直接利润，却能降低贫困、犯罪和失业的长期成本。", "en": "Investment in basic education, for example, may show little direct profit in the short term, but it can reduce the long-term costs of poverty, crime and unemployment."}, {"label": "Link back", "cn": "因此，评价财政支出不能只看眼前政绩，而要看它能否改善下一代的生活前景。", "en": "Public spending should therefore be judged not by short-term political results, but by whether it improves the prospects of the next generation."}], "tasks": {"speak": "如果你是国家财政部长，你会优先增加或削减哪一类支出？为什么。", "write": "写一段 PEEL 段落，讨论政府是否应该减少对艺术或体育的拨款，把资金转给医疗。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

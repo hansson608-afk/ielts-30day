@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 19 · 家庭 · 养育与儿童</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 19 · 家庭 · 养育与儿童</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day18.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day20.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 19, "theme": "家庭", "angle": "养育与儿童", "families": [{"en": "parent / parental / parenting", "zh": "父母 / 父母的 / 养育", "note": "parenting 不可数；parenting style 教养方式。"}, {"en": "child / childhood / childish", "zh": "孩子 / 童年 / 幼稚的", "note": "childish 常带贬义，childlike 偏褒义。"}, {"en": "raise / upbringing", "zh": "抚养 / 教养", "note": "raise a child；upbringing 不可数。"}, {"en": "nurture / nurturing", "zh": "培育 / 培养性的", "note": "nurture 可作名词或动词。"}, {"en": "discipline / disciplinary", "zh": "管教 / 纪律的", "note": "discipline 不可数或可数；disciplinary 是形容词。"}, {"en": "develop / development / developmental", "zh": "发展 / 发展 / 发展的", "note": "child development 是固定搭配。"}, {"en": "sibling / sibling rivalry", "zh": "兄弟姐妹 / 手足竞争", "note": "sibling 可数；sibling rivalry 不可数。"}, {"en": "guardian / guardianship", "zh": "监护人 / 监护", "note": "guardian 可数；guardianship 不可数。"}, {"en": "depend / dependent / dependency", "zh": "依赖 / 依赖的 / 依赖", "note": "depend on；dependency 不可数或可数。"}, {"en": "independent / independence", "zh": "独立的 / 独立", "note": "independent 是形容词；independence 不可数。"}], "collocations": [{"en": "parenting style", "zh": "教养方式", "note": "可数；authoritative parenting style 等。"}, {"en": "early childhood", "zh": "幼儿期", "note": "不可数；early childhood education。"}, {"en": "child development", "zh": "儿童发展", "note": "不可数；development 不可数。"}, {"en": "family environment", "zh": "家庭环境", "note": "可数或不可数；environment 前可加 supportive。"}, {"en": "single-parent family", "zh": "单亲家庭", "note": "可数；single-parent 是复合形容词。"}, {"en": "emotional support", "zh": "情感支持", "note": "不可数；provide emotional support。"}, {"en": "parental involvement", "zh": "父母参与", "note": "不可数；involvement in..."}, {"en": "sibling rivalry", "zh": "手足竞争", "note": "不可数；rivalry 是名词。"}, {"en": "set boundaries", "zh": "设定界限", "note": "动词短语；boundaries 常用复数。"}, {"en": "overprotective parents", "zh": "过度保护的父母", "note": "常用复数；overprotective 是形容词。"}], "frames": [{"cn": "家庭环境对儿童的认知和情感发展有深远影响。", "en": "The family environment has a profound influence on children's cognitive and emotional development."}, {"cn": "过于严厉或过度保护都可能限制孩子独立性的发展。", "en": "Being too strict or overly protective can both limit a child's development of independence."}, {"cn": "父母参与孩子的学习，通常与更好的学业表现相关。", "en": "Parental involvement in a child's learning is usually associated with better academic performance."}], "speaking": [{"tag": "Part 1", "cn": "你和家人关系怎么样？", "en": "We are quite close. We do not always agree, but we talk regularly and support each other when it matters."}, {"tag": "Part 3", "cn": "现在的父母比以前更溺爱孩子吗？", "en": "In some ways, yes. With fewer children and more resources, parents often try to protect them from every difficulty, but this can leave children less prepared to handle failure."}, {"tag": "Part 3", "cn": "父母对孩子最大的责任是什么？", "en": "I think it is to provide safety and emotional support while gradually teaching children to think and act independently. It is not simply about academic achievement."}], "writing": [{"label": "Topic sentence", "cn": "家庭教育与学校教育对儿童的成长同样重要，二者不可互相替代。", "en": "Family education and school education are equally important to a child's development, and neither can replace the other."}, {"label": "Explanation", "cn": "因为学校主要传授知识和社交规则，而家庭则塑造价值观、习惯和早期安全感。", "en": "Schools mainly transmit knowledge and social rules, while families shape values, habits and a child's early sense of security."}, {"label": "Example", "cn": "例如，一个在学校表现良好的孩子，如果在家缺乏关注和情感支持，仍可能在自信和人际关系上遇到困难。", "en": "A child who performs well at school, for example, may still struggle with confidence and relationships if he or she receives little attention and emotional support at home."}, {"label": "Link back", "cn": "因此，教育政策和社会支持应当同时考虑家庭和学校两个环境。", "en": "Education policy and social support should therefore consider the family and the school together."}], "tasks": {"speak": "介绍你成长过程中父母对你影响最大的一个习惯或观念。", "write": "写一段 PEEL 段落，讨论父母是否应该限制孩子使用电子设备的时间。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

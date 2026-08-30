@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 30 · 艺术 · 价值与资助</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 30 · 艺术 · 价值与资助</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day29.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="index.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 30, "theme": "艺术", "angle": "价值与资助", "families": [{"en": "art / artist / artistic", "zh": "艺术 / 艺术家 / 艺术的", "note": "art 不可数；artistic 是形容词。"}, {"en": "create / creative / creativity", "zh": "创造 / 有创造力的 / 创造力", "note": "creativity 不可数。"}, {"en": "culture / cultural", "zh": "文化 / 文化的", "note": "culture 可数或不可数。"}, {"en": "express / expression / expressive", "zh": "表达 / 表达 / 富有表现力的", "note": "expression 可数或不可数。"}, {"en": "aesthetic / aesthetics", "zh": "美学的 / 美学", "note": "aesthetic 可作形容词或名词；aesthetics 不可数。"}, {"en": "perform / performance / performer", "zh": "表演 / 表演 / 表演者", "note": "performance 可数或不可数。"}, {"en": "exhibit / exhibition", "zh": "展出 / 展览", "note": "exhibit 可作动词或名词；exhibition 可数。"}, {"en": "fund / funding / publicly funded", "zh": "资助 / 资金 / 公共资助的", "note": "funding 不可数。"}, {"en": "inspire / inspiration", "zh": "启发 / 灵感", "note": "inspiration 不可数或可数。"}, {"en": "appreciate / appreciation", "zh": "欣赏 / 欣赏", "note": "appreciation 不可数。"}], "collocations": [{"en": "creative expression", "zh": "创造性表达", "note": "不可数；expression 不可数。"}, {"en": "cultural heritage", "zh": "文化遗产", "note": "不可数。"}, {"en": "artistic value", "zh": "艺术价值", "note": "不可数；value 不可数。"}, {"en": "public funding", "zh": "公共资助", "note": "不可数。"}, {"en": "art education", "zh": "艺术教育", "note": "不可数；education 不可数。"}, {"en": "live performance", "zh": "现场表演", "note": "可数；live 作形容词。"}, {"en": "art exhibition", "zh": "艺术展览", "note": "可数；exhibition 可数。"}, {"en": "creative industries", "zh": "创意产业", "note": "常用复数；industries 可数。"}, {"en": "cultural identity", "zh": "文化身份", "note": "可数或不可数。"}, {"en": "freedom of expression", "zh": "表达自由", "note": "不可数；expression 不可数。"}], "frames": [{"cn": "艺术不仅是娱乐，也是一种批判性思考和情感表达的方式。", "en": "Art is not only entertainment, but also a way of thinking critically and expressing emotion."}, {"cn": "公共资助能让那些商业上不赚钱却有文化价值的艺术形式存活下来。", "en": "Public funding allows art forms that are not commercially profitable but culturally valuable to survive."}, {"cn": "艺术教育有助于培养创造力、审美能力和对他人的共情。", "en": "Art education helps develop creativity, aesthetic awareness and empathy for others."}], "speaking": [{"tag": "Part 1", "cn": "你喜欢艺术吗？", "en": "I enjoy some forms of art, especially music and film. I may not always understand visual art deeply, but I appreciate the way it can capture feelings that are hard to put into words."}, {"tag": "Part 3", "cn": "艺术对社会重要吗？", "en": "Yes, because it preserves culture, encourages empathy and allows people to question the world around them. A society without art would be much poorer in imagination and shared identity."}, {"tag": "Part 3", "cn": "政府应该资助艺术吗？", "en": "I think so, especially for forms that cannot survive on market income alone. But funding should be transparent and balanced against other needs such as health and education."}], "writing": [{"label": "Topic sentence", "cn": "政府资助艺术，是对文化多样性和社会长期创造力的一种公共投资。", "en": "Government funding for the arts is a public investment in cultural diversity and a society's long-term creativity."}, {"label": "Explanation", "cn": "因为许多具有重要价值的新兴或小众艺术形式，在早期无法依靠市场生存，若完全交给商业逻辑就会消失。", "en": "Many emerging or niche art forms of significant value cannot survive on market income in their early stages, and would disappear if left entirely to commercial logic."}, {"label": "Example", "cn": "例如，实验戏剧、独立电影和地方传统工艺往往需要资助才能保留，却可能后来成为重要的文化资源和创新源泉。", "en": "Experimental theatre, independent film and local crafts, for example, often need support to survive, yet may later become important cultural resources and sources of innovation."}, {"label": "Link back", "cn": "因此，艺术资助不是奢侈消费，而是为未来文化活力支付的必要成本。", "en": "Funding the arts is therefore not a luxury, but a necessary cost for future cultural vitality."}], "tasks": {"speak": "介绍一件对你有特别意义的艺术作品或表演，并说明它触动了你什么。", "write": "写一段 PEEL 段落，讨论在财政紧张时政府是否应该削减艺术经费。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

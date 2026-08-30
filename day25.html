@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 25 · 消费与金钱 · 物质主义与广告</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 25 · 消费与金钱 · 物质主义与广告</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day24.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day26.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 25, "theme": "消费与金钱", "angle": "物质主义与广告", "families": [{"en": "material / materialism / materialistic", "zh": "物质的 / 物质主义 / 物质主义的", "note": "materialism 不可数；materialistic 是形容词。"}, {"en": "possess / possession", "zh": "拥有 / 财产", "note": "possessions 复数常指个人财物。"}, {"en": "status / status symbol", "zh": "地位 / 身份象征", "note": "status symbol 可数。"}, {"en": "satisfy / satisfaction", "zh": "满足 / 满足感", "note": "satisfaction 不可数。"}, {"en": "desire / desirable", "zh": "欲望 / 值得拥有的", "note": "desire 可作名词或动词。"}, {"en": "consume / consumer / consumerism", "zh": "消费 / 消费者 / 消费主义", "note": "consumerism 不可数。"}, {"en": "luxury / luxurious", "zh": "奢侈品 / 奢华的", "note": "luxury 可数或不可数。"}, {"en": "minimal / minimalism", "zh": "极简的 / 极简主义", "note": "minimalism 不可数。"}, {"en": "compare / comparison", "zh": "比较 / 比较", "note": "social comparison 是常见搭配。"}, {"en": "happiness / well-being", "zh": "幸福 / 幸福", "note": "两者常可换用，well-being 更正式。"}], "collocations": [{"en": "material possessions", "zh": "物质财产", "note": "常用复数；possessions 指所有物。"}, {"en": "status symbols", "zh": "身份象征", "note": "常用复数；symbol 是可数名词。"}, {"en": "consumer culture", "zh": "消费文化", "note": "不可数；常带批判色彩。"}, {"en": "social comparison", "zh": "社会比较", "note": "不可数；compare oneself with others。"}, {"en": "instant gratification", "zh": "即时满足", "note": "不可数；gratification 是名词。"}, {"en": "disposable income", "zh": "可支配收入", "note": "不可数。"}, {"en": "luxury brands", "zh": "奢侈品牌", "note": "常用复数；luxury 作定语。"}, {"en": "keep up with others", "zh": "与别人攀比", "note": "动词短语；keep up with the Joneses 是习语。"}, {"en": "minimalism", "zh": "极简主义", "note": "不可数；a minimalist lifestyle。"}, {"en": "sustainable consumption", "zh": "可持续消费", "note": "不可数；sustainable 是形容词。"}], "frames": [{"cn": "物质财富并不必然带来持久的幸福。", "en": "Material wealth does not necessarily bring lasting happiness."}, {"cn": "社交媒体上的比较会加剧人们对自己生活的不足感。", "en": "Comparison on social media can intensify people's sense that their own lives are inadequate."}, {"cn": "越来越多年轻人开始追求极简和可持续消费。", "en": "A growing number of young people are turning to minimalism and sustainable consumption."}], "speaking": [{"tag": "Part 1", "cn": "你觉得拥有更多东西会更快乐吗？", "en": "Only up to a point. Money can reduce stress by meeting basic needs, but once those needs are covered, extra possessions rarely add much long-term happiness."}, {"tag": "Part 3", "cn": "为什么有些人如此看重名牌？", "en": "Brand names can serve as a form of social signal, showing status or belonging to a certain group. Advertising and peer pressure also reinforce the idea that expensive goods are more valuable."}, {"tag": "Part 3", "cn": "极简主义会流行起来吗？", "en": "I think it is becoming more visible, partly as a reaction against consumerism and environmental waste. Whether it becomes mainstream depends on whether people value experience and freedom over ownership."}], "writing": [{"label": "Topic sentence", "cn": "过度强调物质消费会让人把注意力从真正的幸福来源移开。", "en": "An excessive focus on material consumption can divert people's attention from the true sources of happiness."}, {"label": "Explanation", "cn": "因为追求地位商品往往陷入与他人比较的循环，而社会比较会让满足感不断被重置。", "en": "The pursuit of status goods often traps people in a cycle of comparison with others, and social comparison constantly resets their sense of satisfaction."}, {"label": "Example", "cn": "例如，一个人买了新款手机后，可能很快又因为别人拥有更新的设备而感到不足。", "en": "After buying the latest phone, for example, a person may soon feel inadequate again because someone else has an even newer device."}, {"label": "Link back", "cn": "这说明真正的满足更可能来自关系、成长和有意义的体验，而不是无止境的购买。", "en": "This suggests that genuine satisfaction is more likely to come from relationships, growth and meaningful experiences than from endless purchasing."}], "tasks": {"speak": "讨论你眼中“幸福消费”和“冲动消费”的区别，并各举一例。", "write": "写一段 PEEL 段落，讨论社交媒体是否助长了物质主义。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

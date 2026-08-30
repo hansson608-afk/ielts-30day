@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5 · 环境 · 污染与气候变化</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 5 · 环境 · 污染与气候变化</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day04.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day06.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 5, "theme": "环境", "angle": "污染与气候变化", "families": [{"en": "pollute / pollution / pollutant", "zh": "污染 / 污染 / 污染物", "note": "pollute 动词，pollution 不可数，pollutant 可数。"}, {"en": "emit / emission", "zh": "排放 / 排放（物）", "note": "emit 动词；emission 可数，常复数。"}, {"en": "climate / climatic", "zh": "气候 / 气候的", "note": "climate 不可数；climate change 固定表达。"}, {"en": "warm / warming / global warming", "zh": "变暖 / 变暖 / 全球变暖", "note": "global warming 是不可数名词。"}, {"en": "sustain / sustainable / sustainability", "zh": "维持 / 可持续的 / 可持续性", "note": "sustainable development 是高频搭配。"}, {"en": "degrade / degradation", "zh": "使退化 / 退化", "note": "environmental degradation 环境退化。"}, {"en": "waste / wasteful", "zh": "浪费 / 浪费的", "note": "waste 也可作不可数名词，指废弃物。"}, {"en": "recycle / recycling", "zh": "回收利用 / 回收", "note": "recycle 动词；recycling 不可数。"}, {"en": "conserve / conservation", "zh": "保护 / 保护", "note": "conserve 强调节约或保护资源。"}, {"en": "carbon / carbon footprint", "zh": "碳 / 碳足迹", "note": "carbon footprint 指个人或活动产生的碳排放量。"}], "collocations": [{"en": "air pollution", "zh": "空气污染", "note": "不可数；与 air pollutants（污染物）区分。"}, {"en": "greenhouse gas emissions", "zh": "温室气体排放", "note": "emissions 常用复数。"}, {"en": "climate change", "zh": "气候变化", "note": "不可数，正式表达。"}, {"en": "global warming", "zh": "全球变暖", "note": "不可数，与 climate change 不完全同义。"}, {"en": "carbon footprint", "zh": "碳足迹", "note": "可数；reduce one's carbon footprint。"}, {"en": "fossil fuels", "zh": "化石燃料", "note": "常用复数，指煤、石油、天然气等。"}, {"en": "renewable energy", "zh": "可再生能源", "note": "不可数，如 solar/wind energy。"}, {"en": "environmental degradation", "zh": "环境退化", "note": "不可数，正式表达。"}, {"en": "sustainable development", "zh": "可持续发展", "note": "不可数，经济和环境平衡。"}, {"en": "waste disposal", "zh": "废物处理", "note": "不可数；dispose of waste 是动词搭配。"}], "frames": [{"cn": "燃烧化石燃料是温室气体排放的主要来源之一。", "en": "The burning of fossil fuels is one of the main sources of greenhouse gas emissions."}, {"cn": "减少碳足迹需要个人、企业和政府共同行动。", "en": "Reducing our carbon footprint requires action from individuals, businesses and governments alike."}, {"cn": "如果不加以控制，气候变化将威胁粮食安全和生物多样性。", "en": "If left unchecked, climate change will threaten food security and biodiversity."}], "speaking": [{"tag": "Part 1", "cn": "你关心环境问题吗？", "en": "Yes, I try to stay aware of environmental issues. In my daily life I attempt to reduce waste and use public transport when possible, though I know individual actions alone are not enough."}, {"tag": "Part 3", "cn": "个人行为能真正改善环境吗？", "en": "Individual actions can help, especially when they become widespread, but structural changes are more important. Governments and large companies have a much greater impact on emissions than private consumers do."}, {"tag": "Part 3", "cn": "谁应该为应对气候变化承担最大责任？", "en": "I would say developed countries and large corporations bear the greatest responsibility, because they have historically produced the most emissions and have more resources to invest in clean technology."}], "writing": [{"label": "Topic sentence", "cn": "气候变化是一个全球性问题，单靠个别国家无法有效解决。", "en": "Climate change is a global problem that cannot be effectively solved by individual countries acting alone."}, {"label": "Explanation", "cn": "因为温室气体不会停留在国界内，一个国家的减排努力可能被另一个国家增加的排放抵消。", "en": "Because greenhouse gases do not respect national borders, the reduction efforts of one country may be cancelled out by rising emissions elsewhere."}, {"label": "Example", "cn": "例如，即使发达国家大幅减排，如果新兴经济体继续依赖煤炭，全球气温仍可能继续上升。", "en": "Even if developed countries cut their emissions sharply, for example, global temperatures may still rise if emerging economies continue to depend on coal."}, {"label": "Link back", "cn": "因此，应对气候变化需要国际协调、技术共享和共同但有区别的责任。", "en": "Tackling climate change therefore requires international coordination, technology sharing and common but differentiated responsibilities."}], "tasks": {"speak": "讨论你所在城市最严重的环境问题，以及你认为最可行的解决办法。", "write": "写一段 PEEL 段落，讨论是否应该提高燃油税以减少污染。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

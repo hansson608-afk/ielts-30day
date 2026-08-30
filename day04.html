@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4 · 科技 · 在线学习与数字鸿沟</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 4 · 科技 · 在线学习与数字鸿沟</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day03.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day05.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 4, "theme": "科技", "angle": "在线学习与数字鸿沟", "families": [{"en": "online / offline", "zh": "在线的 / 离线的", "note": "常作形容词或副词。"}, {"en": "remote / remotely", "zh": "远程的 / 远程地", "note": "remote learning 远程学习；work remotely。"}, {"en": "virtual / virtual reality", "zh": "虚拟的 / 虚拟现实", "note": "virtual 不是“真实”，强调数字模拟。"}, {"en": "digital / digital literacy", "zh": "数字的 / 数字素养", "note": "digital literacy 指使用数字工具的能力。"}, {"en": "platform / educational platform", "zh": "平台 / 教育平台", "note": "platform 可指软件或在线系统。"}, {"en": "personalise / personalised", "zh": "个性化 / 个性化的", "note": "personalised learning 是高频搭配。"}, {"en": "access / accessible / accessibility", "zh": "获取 / 可获得的 / 可获得性", "note": "have access to；accessible to。"}, {"en": "divide / digital divide", "zh": "差距 / 数字鸿沟", "note": "divide 作名词表示差距；digital divide 是固定表达。"}, {"en": "self-paced", "zh": "自主进度的", "note": "常修饰 learning/course，self-paced learning。"}, {"en": "hybrid learning", "zh": "混合式学习", "note": "线上与线下结合，不可数。"}], "collocations": [{"en": "online learning", "zh": "在线学习", "note": "不可数；与 face-to-face learning 相对。"}, {"en": "remote learning", "zh": "远程学习", "note": "强调不在学校，通过网络进行。"}, {"en": "digital literacy", "zh": "数字素养", "note": "不可数，指使用数字工具和信息的能力。"}, {"en": "digital divide", "zh": "数字鸿沟", "note": "指有设备和网络者与无设备者之间的差距。"}, {"en": "hybrid learning", "zh": "混合式学习", "note": "结合线上与线下教学。"}, {"en": "AI-powered tutoring", "zh": "人工智能辅导", "note": "AI-powered 是复合形容词，表示“由 AI 驱动的”。"}, {"en": "generative AI", "zh": "生成式人工智能", "note": "能生成文本、图像等内容。"}, {"en": "personalised learning", "zh": "个性化学习", "note": "根据个人进度和水平调整。"}, {"en": "educational platform", "zh": "教育平台", "note": "可数；online educational platform。"}, {"en": "self-paced learning", "zh": "自主进度学习", "note": "学生按自己节奏学习，不可数。"}], "frames": [{"cn": "在线学习让更多人可以按照自己的节奏学习。", "en": "Online learning allows more people to study at their own pace."}, {"cn": "AI 辅导可以根据每个学生的弱点提供个性化反馈。", "en": "AI-powered tutoring can provide personalised feedback based on each student's weaknesses."}, {"cn": "数字鸿沟意味着没有设备或网络的学生会被进一步边缘化。", "en": "The digital divide means students without devices or internet access may be further marginalised."}], "speaking": [{"tag": "Part 1", "cn": "你喜欢线上学习还是线下学习？", "en": "For most subjects I prefer face-to-face learning, because I stay more focused and can ask questions immediately. Online learning is useful when I need flexibility or want to review material."}, {"tag": "Part 3", "cn": "AI 会取代老师吗？", "en": "I doubt it will fully replace teachers. AI can personalise practice and give instant feedback, but human teachers are still better at motivating students, reading emotions and handling complex discussion."}, {"tag": "Part 3", "cn": "科技会让教育更公平吗？", "en": "Only if everyone has reliable access. Technology has great potential to widen access, but it can also deepen inequality when devices, internet and digital skills are unevenly distributed."}], "writing": [{"label": "Topic sentence", "cn": "教育科技虽然潜力巨大，但若缺乏配套支持，反而可能扩大教育不平等。", "en": "Although educational technology has enormous potential, it may widen educational inequality if it is not supported by adequate access."}, {"label": "Explanation", "cn": "因为在线课程和 AI 平台通常要求学生拥有稳定网络、合适设备和基本数字技能，而这些资源在低收入家庭中分布不均。", "en": "Online courses and AI platforms generally require reliable internet, suitable devices and basic digital skills, resources that are unevenly distributed among lower-income families."}, {"label": "Example", "cn": "例如，在封锁期间，一些学生因为家里没有电脑或安静的学习空间，只能通过手机上课，学习效果明显下降。", "en": "During lockdowns, for example, some students had to attend classes on a phone because they lacked a computer or a quiet study space, which noticeably reduced their learning."}, {"label": "Link back", "cn": "这说明技术本身不是答案，公平地提供技术和培训才是关键。", "en": "This suggests that technology itself is not the answer; providing technology and training fairly is what matters."}], "tasks": {"speak": "讨论如果你设计一个 AI 学习工具，它最应该解决学生的什么问题。", "write": "写一段 PEEL 段落，讨论学校是否应该用 AI 工具批改作文。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

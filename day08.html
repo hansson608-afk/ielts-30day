@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8 · 健康 · 心理健康与公共卫生</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 8 · 健康 · 心理健康与公共卫生</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day07.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day09.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 8, "theme": "健康", "angle": "心理健康与公共卫生", "families": [{"en": "mental / mentally", "zh": "心理的 / 心理上", "note": "mental health；mentally ill 但注意语气。"}, {"en": "psychology / psychological", "zh": "心理学 / 心理的", "note": "psychology 不可数；psychological 是形容词。"}, {"en": "stress / stressful", "zh": "压力 / 有压力的", "note": "stress 不可数或可数；stressful 形容事物。"}, {"en": "anxiety / anxious", "zh": "焦虑 / 焦虑的", "note": "anxiety 不可数或可数；anxious about。"}, {"en": "depression / depressed", "zh": "抑郁 / 抑郁的", "note": "depression 不可数；depressed 是形容词。"}, {"en": "well-being", "zh": "幸福；身心健康", "note": "不可数；psychological well-being。"}, {"en": "isolate / isolation", "zh": "使孤立 / 孤立", "note": "social isolation 是常见搭配。"}, {"en": "stigma / stigmatise", "zh": "污名 / 使蒙羞", "note": "reduce stigma 是高频搭配。"}, {"en": "therapy / therapist", "zh": "治疗 / 治疗师", "note": "therapy 不可数或可数；therapist 可数。"}, {"en": "support / supportive", "zh": "支持 / 支持性的", "note": "support 不可数；supportive 形容人。"}], "collocations": [{"en": "mental health", "zh": "心理健康", "note": "不可数；mental health problems。"}, {"en": "psychological well-being", "zh": "心理健康", "note": "不可数，正式表达。"}, {"en": "work-related stress", "zh": "工作压力", "note": "不可数；work-related 是复合形容词。"}, {"en": "social isolation", "zh": "社会孤立", "note": "不可数；与 loneliness 不完全一样。"}, {"en": "emotional support", "zh": "情感支持", "note": "不可数；provide emotional support。"}, {"en": "mental illness", "zh": "心理疾病", "note": "可数或不可数；a mental illness。"}, {"en": "reduce stigma", "zh": "减少污名", "note": "stigma 不可数；reduce the stigma around..."}, {"en": "access to therapy", "zh": "获得治疗", "note": "therapy 不可数；have access to therapy。"}, {"en": "burnout", "zh": "职业倦怠", "note": "不可数；work-related burnout。"}, {"en": "work-life balance", "zh": "工作与生活平衡", "note": "不可数；maintain a work-life balance。"}], "frames": [{"cn": "心理健康与身体健康同样重要。", "en": "Mental health is just as important as physical health."}, {"cn": "长期压力可能导致焦虑、抑郁和职业倦怠。", "en": "Prolonged stress can lead to anxiety, depression and burnout."}, {"cn": "减少对心理疾病的污名化，能鼓励更多人主动寻求帮助。", "en": "Reducing the stigma around mental illness can encourage more people to seek help."}], "speaking": [{"tag": "Part 1", "cn": "你压力大的时候会做什么？", "en": "When I feel stressed, I usually go for a walk or talk to someone I trust. I find that stepping away from the problem for a while helps me think more clearly."}, {"tag": "Part 3", "cn": "为什么年轻人的心理健康问题越来越多？", "en": "There are several reasons, including academic pressure, social media comparison, economic uncertainty and a lack of affordable mental health services. Awareness has also increased, so more cases are now recognised."}, {"tag": "Part 3", "cn": "社会应该如何帮助有心理健康问题的人？", "en": "We need better access to counselling, more open public discussion, and workplace or school policies that allow people to seek help without fear of judgement."}], "writing": [{"label": "Topic sentence", "cn": "心理健康服务不应被视为可有可无的奢侈品。", "en": "Mental health services should not be treated as an optional luxury."}, {"label": "Explanation", "cn": "因为心理疾病会降低个人的工作能力、人际关系和生活质量，其社会成本远高于早期干预的费用。", "en": "Mental illness reduces a person's ability to work, their relationships and their quality of life, and the social cost is far higher than the cost of early intervention."}, {"label": "Example", "cn": "例如，员工因抑郁或焦虑缺勤所造成的生产力损失，往往超过提供心理咨询和休假的支出。", "en": "The productivity lost when employees are absent because of depression or anxiety, for example, often exceeds the cost of providing counselling and leave."}, {"label": "Link back", "cn": "这说明投资心理健康不仅出于人道，也符合经济和社会的长远利益。", "en": "This shows that investing in mental health is not only humane, but also in the long-term interest of the economy and society."}], "tasks": {"speak": "讨论现代生活中最常见的压力来源，以及你认为最有效的应对方式。", "write": "写一段 PEEL 段落，讨论学校是否应该为学生提供免费心理咨询。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>

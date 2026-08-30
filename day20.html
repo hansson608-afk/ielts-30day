@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 20 · 家庭 · 性别角色与老龄化</title>
+<style>
+  :root { --bg:#f3f0e9; --paper:#fffdf8; --ink:#28241f; --muted:#6f665b; --line:#ded4c5; --speak:#a85632; --speak-soft:#f6e1d5; --write:#3f5f74; --write-soft:#e1ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; line-height:1.7; }
+  .wrap { width:min(1080px, calc(100% - 28px)); margin:24px auto; }
+  header, .panel { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:0 14px 34px rgba(61,45,27,.07); margin-bottom:16px; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:20px 0 10px; }
+  .subtitle { color:var(--muted); margin:0; }
+  .nav { display:flex; gap:10px; justify-content:space-between; }
+  .nav a { color:var(--write); font-weight:700; text-decoration:none; }
+  .card { border:1px solid var(--line); border-radius:13px; padding:13px 15px; margin-bottom:11px; background:#fff; }
+  .cn { font-weight:700; margin-bottom:7px; }
+  .en { font-size:16px; min-height:24px; white-space:pre-line; }
+  .en.speak { color:var(--speak); }
+  .en.write { color:var(--write); }
+  .en.hidden { color:transparent; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:7px; }
+  .label.speak { background:var(--speak-soft); color:var(--speak); }
+  .label.write { background:var(--write-soft); color:var(--write); }
+  button { border:0; border-radius:9px; padding:7px 11px; font-size:13px; cursor:pointer; font-weight:700; background:var(--speak-soft); color:var(--speak); }
+  button.write-btn { background:var(--write-soft); color:var(--write); }
+  .colloc-card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; cursor:pointer; }
+  .colloc-en { font-weight:700; color:var(--write); font-size:16px; }
+  .colloc-en::after { content:"＋"; float:right; color:var(--muted); font-weight:400; }
+  .colloc-card.open .colloc-en::after { content:"－"; }
+  .colloc-body { display:none; margin-top:5px; }
+  .colloc-card.open .colloc-body { display:block; }
+  .colloc-zh { font-weight:700; }
+  .colloc-note { color:var(--muted); font-size:14px; }
+  .ipa { color:var(--muted); font-weight:400; margin-left:8px; font-size:14px; }
+  .quote { background:var(--speak-soft); border-radius:14px; padding:15px; }
+  .essay { background:var(--write-soft); border-radius:14px; padding:16px; }
+  .sel-popup { position:fixed; z-index:9999; max-width:440px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 45px rgba(35,24,13,.22); padding:13px 15px; display:none; }
+  .sel-popup .sel-word { font-weight:700; font-size:16px; color:var(--write); }
+  .sel-popup .sel-ipa { color:var(--muted); margin-left:6px; font-size:14px; }
+  .sel-popup .sel-zh { margin-top:7px; font-weight:700; }
+  .sel-popup .sel-en { margin-top:4px; color:var(--speak); }
+  .sel-popup .sel-note { margin-top:9px; color:var(--muted); font-size:14px; }
+  .sel-close { float:right; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0 0 4px 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Day 20 · 家庭 · 性别角色与老龄化</h1>
+    <p class="subtitle">口语 + 写作 · 目标 7–8 分。点击词条看中文/辨析；选中文本会弹解释。</p>
+  </header>
+  <div class="nav">
+    <a href="day19.html">← 上一篇</a>
+    <a href="index.html">目录</a>
+    <a href="day21.html">下一篇 →</a>
+  </div>
+  <div id="content" class="panel"></div>
+</div>
+<script>window.DAY = {"day": 20, "theme": "家庭", "angle": "性别角色与老龄化", "families": [{"en": "gender / gendered", "zh": "性别 / 性别化的", "note": "gender 可数或不可数；gendered 是形容词。"}, {"en": "role / gender role", "zh": "角色 / 性别角色", "note": "gender roles 常用复数。"}, {"en": "equal / equality / egalitarian", "zh": "平等的 / 平等 / 平等主义的", "note": "egalitarian 较正式。"}, {"en": "domestic / household", "zh": "家庭的 / 家庭的", "note": "domestic chores / household chores。"}, {"en": "career / breadwinner", "zh": "职业 / 养家者", "note": "breadwinner 可数。"}, {"en": "care / caregiver", "zh": "照顾 / 照护者", "note": "caregiver 可数，也可说 carer（英）。"}, {"en": "elder / elderly", "zh": "长者 / 老年人", "note": "the elderly 指老年人群体。"}, {"en": "retire / retirement", "zh": "退休 / 退休", "note": "retire 动词；retirement 不可数。"}, {"en": "pension / pensioner", "zh": "养老金 / 领养老金者", "note": "pension 可数；pensioner 可数。"}, {"en": "depend / dependent", "zh": "依赖 / 依赖的", "note": "dependent 可作形容词或名词。"}], "collocations": [{"en": "gender roles", "zh": "性别角色", "note": "常用复数；changing gender roles。"}, {"en": "household chores", "zh": "家务活", "note": "常用复数；do household chores。"}, {"en": "shared responsibility", "zh": "共同责任", "note": "不可数；share responsibility for..."}, {"en": "breadwinner", "zh": "养家者", "note": "可数；the main breadwinner。"}, {"en": "childcare duties", "zh": "育儿责任", "note": "常用复数；childcare 不可数。"}, {"en": "work-family conflict", "zh": "工作与家庭冲突", "note": "不可数或可数；conflict 可数或不可数。"}, {"en": "ageing society", "zh": "老龄化社会", "note": "可数；ageing 英式，aging 美式。"}, {"en": "elderly care", "zh": "养老照护", "note": "不可数；care for the elderly。"}, {"en": "retirement age", "zh": "退休年龄", "note": "可数；raise the retirement age。"}, {"en": "intergenerational support", "zh": "代际支持", "note": "不可数；intergenerational 是形容词。"}], "frames": [{"cn": "传统的性别角色正在逐渐改变，越来越多的家庭分担家务和育儿。", "en": "Traditional gender roles are gradually changing, and more families now share household and childcare duties."}, {"cn": "人口老龄化要求社会重新设计养老和医疗体系。", "en": "An ageing population requires society to redesign its pension and healthcare systems."}, {"cn": "照顾老人不应只落在女性或家庭成员身上，而应成为社会共同责任。", "en": "Caring for the elderly should not fall only on women or family members, but should be a shared social responsibility."}], "speaking": [{"tag": "Part 3", "cn": "男性和女性在家庭中的角色发生了什么变化？", "en": "Roles have become more flexible. Women are more likely to pursue careers, while many men now take a greater part in childcare and housework, though inequality still exists in many places."}, {"tag": "Part 3", "cn": "年轻人应该和父母一起住吗？", "en": "It depends on culture and circumstances. Living together can provide mutual support, but it can also reduce privacy and independence. The key is whether there is mutual respect."}, {"tag": "Part 3", "cn": "社会如何应对老龄化？", "en": "We need to raise the quality and availability of elderly care, adjust pension systems, and encourage workplaces to support carers. Simply raising the retirement age is not a complete answer."}], "writing": [{"label": "Topic sentence", "cn": "随着人口老龄化，养老责任不能再仅仅依靠家庭，而需要政府、市场与社区共同承担。", "en": "As the population ages, the responsibility for elderly care can no longer rest on families alone; it must be shared by government, market and community."}, {"label": "Explanation", "cn": "因为家庭规模缩小、女性就业率提高和人口流动，使传统上由家人提供长期照料的模式越来越难持续。", "en": "Smaller families, higher female employment and population mobility make the traditional model of long-term family care increasingly difficult to sustain."}, {"label": "Example", "cn": "例如，许多成年子女与父母分居两地，无法每天照顾年迈父母，而专业护理又常常昂贵。", "en": "Many adult children, for example, live far from their ageing parents and cannot provide daily care, while professional nursing is often expensive."}, {"label": "Link back", "cn": "这说明建立可负担、可获得的养老服务体系，是老龄化社会必须面对的政策任务。", "en": "This shows that building an affordable and accessible elderly care system is a policy task that ageing societies must face."}], "tasks": {"speak": "讨论你家中家务和照顾家人的分工，以及这种分工是否公平。", "write": "写一段 PEEL 段落，讨论政府是否应该为家庭照护者提供补贴。"}};</script>
+<script src="courses/ipa_map.js"></script>
+<script src="courses/day_renderer.js"></script>
+</body>
+</html>
