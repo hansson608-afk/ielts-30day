@@ -14,6 +14,7 @@ window.IPA_MAP = {
     "elective courses": "/ɪˈlektɪv ˈkɔːsɪz/",
     "extracurricular activities": "/ˌekstrəkəˈrɪkjələ ækˈtɪvətiz/",
     "well-equipped facilities": "/ˌwel ɪˈkwɪpt fəˈsɪlətiz/",
+    "modern science block": "/ˈmɒdn ˈsaɪəns blɒk/",
     "student union": "/ˈstjuːdənt ˈjuːniən/",
     "academic year": "/ˌækəˈdemɪk jɪə/",
     "boarding school": "/ˈbɔːdɪŋ skuːl/",
